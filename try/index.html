@@ -25,6 +25,8 @@ img,svg.pimg{display:block}
 @keyframes blink{0%,100%{transform:scaleY(1)}45%,60%{transform:scaleY(.08)}}
 @keyframes hlh{0%,100%{opacity:1}35%,70%{opacity:0}}
 .pimg{cursor:pointer}
+.pimg.hop{animation:hop .7s cubic-bezier(.3,.7,.4,1)!important;transform-origin:50% 100%}
+@keyframes hop{0%{transform:scale(1,1)}15%{transform:scale(1.12,.86)}40%{transform:translateY(-22%) scale(.94,1.08)}62%{transform:translateY(0) scale(1.1,.9)}78%{transform:scale(.97,1.03)}100%{transform:scale(1,1)}}
 .wide{font-family:Archivo,-apple-system,system-ui,sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.02em;line-height:.98}
 .mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
 .lbl{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
@@ -78,7 +80,6 @@ h1 .l:nth-child(4) span{animation-delay:.36s;color:var(--mint)}
 .hero-hint{margin-top:26px;color:var(--mint)}
 .app{cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:#fff;position:relative}
 .app i{width:100%;aspect-ratio:1;border-radius:24%;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-.app i svg{width:52%;height:52%}
 .app .lk{position:absolute;top:-4px;right:-3px;width:18px;height:18px;border-radius:50%;background:var(--amber);display:grid;place-items:center;box-shadow:0 0 0 2px #0B1B2B}
 .app .lk svg{width:10px;height:10px}
 .tap{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid #fff;transform:scale(0);opacity:0;pointer-events:none;z-index:7}
@@ -429,7 +430,7 @@ const HQ = [
 ];
 const lockSvg = '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="#3a2a00" stroke-width="3" fill="none"/><rect x="4" y="11" width="16" height="11" rx="2" fill="#3a2a00"/></svg>';
 $("#icons").innerHTML = ICONS.map(([n, bg, g, locked], i) =>
-  `<button class="app" data-i="${i}" aria-label="${n}${locked ? ", locked" : ""}"><i style="background:${bg === "IMG" ? "#0B1B2B" : bg}">${bg === "IMG" ? `<img src="${IMGDIR}app-icon.png" alt="">` : `<svg viewBox="-5 -5 34 34">${g}</svg>`}</i>${locked ? `<span class="lk">${lockSvg}</span>` : ""}${n}</button>`).join("");
+  `<button class="app" data-i="${i}" aria-label="${n}${locked ? ", locked" : ""}"><i style="background:${bg === "IMG" ? "#0B1B2B" : bg}">${bg === "IMG" ? `<img src="${IMGDIR}app-icon.png" alt="">` : `<svg viewBox="-3.2 -3.2 30.4 30.4">${g}</svg>`}</i>${locked ? `<span class="lk">${lockSvg}</span>` : ""}${n}</button>`).join("");
 
 const hv = { shield: $("#hShield"), q: $("#hQ"), win: $("#hWin") };
 const confColors = ["#3EE6B0", "#FFC857", "#FF8FA3", "#6FD3FF"];
@@ -497,7 +498,7 @@ $("#heroPhone").addEventListener("click", e => {
 
 async function loop() {
   if (reduce) return;
-  await wait(1500);
+  await wait(5000);
   while (auto) {
     const g = gen, step = async (el, ms) => { if (!auto || g !== gen) throw 0; tapAt(el); el.click(); await wait(ms); };
     try {
@@ -506,7 +507,7 @@ async function loop() {
       await step(document.querySelectorAll("#hOpts .qo")[HQ[qi % HQ.length].correct], 3600);
       if (!auto) break;
       document.querySelectorAll("#icons .app").forEach(b => b.classList.remove("free"));
-      await wait(1300);
+      await wait(3500);
     } catch { break; }
   }
 }
@@ -529,7 +530,10 @@ async function pipify(img) {
     (face || svg).querySelectorAll('[fill="#0C1B2A"]').forEach(e => e.classList.add("eye"));
     (face || svg).querySelectorAll('ellipse[fill="#FFFFFF"]').forEach(e => e.classList.add("hl"));
     svg.addEventListener("mouseenter", () => blink(svg));
-    svg.addEventListener("click", () => blink(svg));
+    svg.addEventListener("click", () => {
+      blink(svg); svg.classList.remove("hop"); void svg.getBoundingClientRect(); svg.classList.add("hop");
+      setTimeout(() => svg.classList.remove("hop"), 720);
+    });
     img.replaceWith(svg);
   } catch {}
 }
