@@ -66,12 +66,25 @@ h1 .l:nth-child(4) span{animation-delay:.36s;color:var(--mint)}
 .view.off{opacity:0;pointer-events:none}
 .home{background:radial-gradient(120% 70% at 80% 0%,#1F5D63,transparent 60%),radial-gradient(90% 60% at 0% 100%,#3A2350,transparent 60%),linear-gradient(170deg,#0E2A40,#0B1B2B 70%)}
 .icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 10px;margin-top:22px}
-.app{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:#fff;position:relative}
+.hero-demo{text-align:center}
+.hero-hint{margin-top:26px;color:var(--mint)}
+.app{cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:#fff;position:relative}
 .app i{width:100%;aspect-ratio:1;border-radius:24%;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .app i svg{width:52%;height:52%}
 .app .lk{position:absolute;top:-4px;right:-3px;width:18px;height:18px;border-radius:50%;background:var(--amber);display:grid;place-items:center;box-shadow:0 0 0 2px #0B1B2B}
 .app .lk svg{width:10px;height:10px}
 .tap{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid #fff;transform:scale(0);opacity:0;pointer-events:none;z-index:7}
+.app:active i{transform:scale(.9)}
+.app i{transition:transform .15s}
+.app .lk{transition:transform .3s,opacity .3s}
+.app.free .lk{transform:scale(0);opacity:0}
+#hOpts .qo{width:100%;text-align:left;cursor:pointer;color:var(--ink)}
+.qo.bad{border-color:var(--coral);background:rgba(255,107,107,.16)}
+.qo.bad b{background:var(--coral);border-color:var(--coral)}
+.win-hint{opacity:0;font-size:12px;margin-top:14px;transition:opacity .3s}
+.manual .win-hint{opacity:.6}
+.hmsg{font-size:12.5px;color:var(--coral);min-height:18px;margin-top:4px}
+button.sbtn{cursor:pointer}
 .tap.go{animation:tap .7s ease-out}
 @keyframes tap{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .shield{background:linear-gradient(180deg,#0E2234,#081522);display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:10px;transform:translateY(100%)}
@@ -217,8 +230,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <a class="pill line" href="#how">How it works</a>
       </div>
     </div>
-    <div role="img" aria-label="Animated demo: tapping a locked app shows a question, and answering it unlocks the app">
-      <div class="phone">
+    <div class="hero-demo">
+      <div class="phone" id="heroPhone">
         <div class="screen">
           <div class="island"></div>
           <div class="sb"><span>9:41</span><svg viewBox="0 0 40 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1" fill="#fff"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#fff"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#fff"/><rect x="20" y="1" width="18" height="10" rx="3" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="22" y="3" width="12" height="6" rx="1.5" fill="#fff"/></svg></div>
@@ -226,27 +239,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <div class="view shield off" id="hShield">
             <img src="img/meh.svg" alt="">
             <h4>Pip needs you</h4>
-            <p>Videos is locked. Answer 1 question from Med Surg to open it.</p>
-            <div class="sbtn">Answer 1 question</div>
-            <div class="sbtn ghost">I don't need it</div>
+            <p><span class="hApp">Instagram</span> is locked. Answer 1 question from your notes to open it.</p>
+            <button class="sbtn" id="hGo">Answer 1 question</button>
+            <button class="sbtn ghost" id="hNo">I don't need it</button>
           </div>
           <div class="view q off" id="hQ">
-            <div class="qk">Priority</div>
-            <div class="qs">After surgery, a client has new snoring respirations and a saturation of 85%. What does the nurse do first?</div>
-            <div class="qo"><b></b>Open the airway with a head tilt</div>
-            <div class="qo"><b></b>Recheck the blood pressure</div>
-            <div class="qo"><b></b>Document the finding</div>
-            <div class="qo"><b></b>Give the ordered pain medicine</div>
+            <div class="qk" id="hKind"></div>
+            <div class="qs" id="hStem"></div>
+            <div id="hOpts"></div>
+            <div class="hmsg" id="hMsg" aria-live="polite"></div>
           </div>
           <div class="view win off" id="hWin">
             <div class="ring"></div>
             <img src="img/celebrate.svg" alt="">
             <h4>Unlocked</h4>
-            <p>15 minutes of Videos. Pip is proud.</p>
+            <p>15 minutes of <span class="hApp">Instagram</span>. Pip is proud.</p>
+            <p class="win-hint">Tap to go home</p>
           </div>
           <div class="tap" id="tap"></div>
         </div>
       </div>
+      <p class="hero-hint lbl" id="heroHint">Tap a locked app to try it</p>
     </div>
   </div>
 </header>
@@ -396,23 +409,45 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll(".reveal").forEach((el, i) => { if (el.classList.contains("mood")) el.style.transitionDelay = (i % 4) * 90 + "ms"; io.observe(el); });
 
+const G = {
+  ig: '<rect x="4.5" y="4.5" width="15" height="15" rx="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16.6" cy="7.4" r="1.1" fill="#fff"/>',
+  tt: '<path d="M13 4v10.5a2.8 2.8 0 1 1-2.8-2.8" fill="none" stroke="#25F4EE" stroke-width="2.4" stroke-linecap="round" transform="translate(-.7 -.5)"/><path d="M13 4c.4 2.4 2 3.9 4.4 4.1" fill="none" stroke="#25F4EE" stroke-width="2.4" stroke-linecap="round" transform="translate(-.7 -.5)"/><path d="M13 4v10.5a2.8 2.8 0 1 1-2.8-2.8" fill="none" stroke="#FE2C55" stroke-width="2.4" stroke-linecap="round" transform="translate(.7 .5)"/><path d="M13 4c.4 2.4 2 3.9 4.4 4.1" fill="none" stroke="#FE2C55" stroke-width="2.4" stroke-linecap="round" transform="translate(.7 .5)"/><path d="M13 4v10.5a2.8 2.8 0 1 1-2.8-2.8M13 4c.4 2.4 2 3.9 4.4 4.1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+  yt: '<rect x="3" y="6" width="18" height="12" rx="3.5" fill="#fff"/><path d="M10.3 9.2v5.6l4.8-2.8z" fill="#FF0033"/>',
+  sc: '<path d="M12 4.5c-2.9 0-4.6 2.1-4.6 4.6v1.6l-1.5.3c-.5.1-.5.7 0 .9l1.2.5c-.4 1.3-1.4 2.5-2.7 3-.4.2-.3.7.1.8l1.6.4.4 1.1 1.6-.2c.9.6 2.2 1.6 3.9 1.6s3-1 3.9-1.6l1.6.2.4-1.1 1.6-.4c.4-.1.5-.6.1-.8-1.3-.5-2.3-1.7-2.7-3l1.2-.5c.5-.2.5-.8 0-.9l-1.5-.3V9.1c0-2.5-1.7-4.6-4.6-4.6z" fill="#fff" stroke="#000" stroke-width="1"/>',
+  x: '<path d="M5.5 5h3.6l9.4 14h-3.6z" fill="#fff"/><path d="M17.8 5L6.2 19" stroke="#fff" stroke-width="1.8"/>',
+  msg: '<path d="M12 5C7.6 5 4 7.9 4 11.4c0 2 1.2 3.8 3 5L6.4 19l3.2-1.6c.8.2 1.6.3 2.4.3 4.4 0 8-2.9 8-6.4S16.4 5 12 5z" fill="#fff"/>',
+  notes: '<path d="M6 7h12M6 11h12M6 15h8" stroke="#8A6A00" stroke-width="2" stroke-linecap="round"/>',
+  sl: '<path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" fill="#fff"/>',
+  maps: '<path d="M12 3a6 6 0 0 0-6 6c0 4.5 6 12 6 12s6-7.5 6-12a6 6 0 0 0-6-6zm0 8.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#fff"/>',
+  music: '<path d="M9 17V6l10-2v11" fill="none" stroke="#fff" stroke-width="2"/><circle cx="7" cy="17" r="2.4" fill="#fff"/><circle cx="17" cy="15" r="2.4" fill="#fff"/>',
+  clock: '<circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  cam: '<rect x="3" y="7" width="18" height="12" rx="3" fill="#fff"/><circle cx="12" cy="13" r="3.2" fill="#5B6673"/>'
+};
 const ICONS = [
-  ["Videos", "linear-gradient(135deg,#FF3D77,#7B2FF7)", '<path d="M8 5v14l11-7z" fill="#fff"/>', true],
-  ["Photos", "linear-gradient(135deg,#6FD3FF,#4F6BFF)", '<path d="M3 18l5-6 4 4 3-3 6 5z" fill="#fff"/><circle cx="16" cy="7.5" r="2.2" fill="#fff"/>', true],
-  ["Chat", "linear-gradient(135deg,#FFE14D,#FFB800)", '<path d="M12 4C7 4 3 7.2 3 11c0 2.4 1.6 4.5 4 5.7L6 20l4-2.4c.7.1 1.3.2 2 .2 5 0 9-3.2 9-7S17 4 12 4z" fill="#fff"/>', true],
-  ["Social", "linear-gradient(135deg,#2B2B2B,#000)", '<circle cx="12" cy="12" r="7" fill="none" stroke="#fff" stroke-width="2.4"/>', true],
-  ["Notes", "linear-gradient(135deg,#FFF6C2,#FFD95A)", '<path d="M6 7h12M6 11h12M6 15h8" stroke="#8A6A00" stroke-width="2" stroke-linecap="round"/>', false],
-  ["ScrubLock", "linear-gradient(135deg,#3EE6B0,#18A57A)", '<path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" fill="#fff"/>', false],
-  ["Maps", "linear-gradient(135deg,#7BE0A0,#3AB0FF)", '<path d="M12 3a6 6 0 0 0-6 6c0 4.5 6 12 6 12s6-7.5 6-12a6 6 0 0 0-6-6zm0 8.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#fff"/>', false],
-  ["Music", "linear-gradient(135deg,#FF5E6C,#FF2D55)", '<path d="M9 17V6l10-2v11" fill="none" stroke="#fff" stroke-width="2"/><circle cx="7" cy="17" r="2.4" fill="#fff"/><circle cx="17" cy="15" r="2.4" fill="#fff"/>', false],
-  ["Clock", "linear-gradient(135deg,#222,#444)", '<circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>', false],
-  ["Mail", "linear-gradient(135deg,#5AB8FF,#2A6CFF)", '<rect x="3.5" y="6" width="17" height="12" rx="2" fill="#fff"/><path d="M4 7l8 6 8-6" stroke="#2A6CFF" stroke-width="1.8" fill="none"/>', false],
-  ["Shop", "linear-gradient(135deg,#FF9F43,#FF6B00)", '<path d="M6 8h12l-1 11H7z" fill="#fff"/><path d="M9 8a3 3 0 0 1 6 0" stroke="#fff" stroke-width="2" fill="none"/>', true],
-  ["Camera", "linear-gradient(135deg,#9AA5B1,#5B6673)", '<rect x="3" y="7" width="18" height="12" rx="3" fill="#fff"/><circle cx="12" cy="13" r="3.2" fill="#5B6673"/>', false]
+  ["Instagram", "radial-gradient(circle at 30% 107%,#FDF497 0%,#FD5949 45%,#D6249F 60%,#285AEB 90%)", G.ig, true],
+  ["TikTok", "#000", G.tt, true],
+  ["YouTube", "#FF0033", G.yt, true],
+  ["Snapchat", "#FFFC00", G.sc, true],
+  ["Messages", "linear-gradient(#5BF675,#0CBD2A)", G.msg, false],
+  ["ScrubLock", "linear-gradient(135deg,#3EE6B0,#18A57A)", G.sl, false],
+  ["Notes", "linear-gradient(135deg,#FFF6C2,#FFD95A)", G.notes, false],
+  ["Maps", "linear-gradient(135deg,#7BE0A0,#3AB0FF)", G.maps, false],
+  ["X", "#000", G.x, true],
+  ["Music", "linear-gradient(135deg,#FF5E6C,#FF2D55)", G.music, false],
+  ["Clock", "linear-gradient(135deg,#222,#444)", G.clock, false],
+  ["Camera", "linear-gradient(135deg,#9AA5B1,#5B6673)", G.cam, false]
+];
+const HQ = [
+  { kind: "Priority", stem: "After surgery, a client has new snoring respirations and a saturation of 85%. What does the nurse do first?",
+    options: ["Open the airway with a head tilt", "Recheck the blood pressure", "Document the finding", "Give the ordered pain medicine"], correct: 0 },
+  { kind: "Pharm", stem: "An adult client's apical pulse is 54 bpm before digoxin is due. What should the nurse do?",
+    options: ["Give the dose and recheck later", "Hold the dose and notify the provider", "Give half the dose", "Check the radial pulse instead"], correct: 1 },
+  { kind: "Infection control", stem: "After caring for a client with C. diff, how should the nurse clean their hands?",
+    options: ["Alcohol based hand rub", "Change gloves only", "Wash with soap and water", "Rinse with water only"], correct: 2 }
 ];
 const lockSvg = '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="#3a2a00" stroke-width="3" fill="none"/><rect x="4" y="11" width="16" height="11" rx="2" fill="#3a2a00"/></svg>';
-$("#icons").innerHTML = ICONS.map(([n, bg, g, locked]) =>
-  `<div class="app"><i style="background:${bg}"><svg viewBox="0 0 24 24">${g}</svg></i>${locked ? `<span class="lk">${lockSvg}</span>` : ""}${n}</div>`).join("");
+$("#icons").innerHTML = ICONS.map(([n, bg, g, locked], i) =>
+  `<button class="app" data-i="${i}" aria-label="${n}${locked ? ", locked" : ""}"><i style="background:${bg}"><svg viewBox="0 0 24 24">${g}</svg></i>${locked ? `<span class="lk">${lockSvg}</span>` : ""}${n}</button>`).join("");
 
 const hv = { shield: $("#hShield"), q: $("#hQ"), win: $("#hWin") };
 const confColors = ["#3EE6B0", "#FFC857", "#FF8FA3", "#6FD3FF"];
@@ -424,8 +459,8 @@ for (let i = 0; i < 18; i++) {
 }
 const tap = $("#tap");
 function tapAt(el) {
-  const s = el.closest(".screen").getBoundingClientRect(), r = el.getBoundingClientRect();
-  const k = s.width / el.closest(".screen").offsetWidth || 1;
+  const sc = el.closest(".screen"), s = sc.getBoundingClientRect(), r = el.getBoundingClientRect();
+  const k = s.width / sc.offsetWidth || 1;
   tap.style.left = ((r.left - s.left) / k + r.width / k / 2 - 23) + "px";
   tap.style.top = ((r.top - s.top) / k + r.height / k / 2 - 23) + "px";
   tap.classList.remove("go"); void tap.offsetWidth; tap.classList.add("go");
@@ -436,17 +471,61 @@ function show(name) {
   hv.q.classList.toggle("on", n >= 2); hv.q.classList.toggle("off", n !== 2);
   hv.win.classList.toggle("on", n === 3); hv.win.classList.toggle("off", n !== 3);
 }
+
+let qi = 0, curApp = null, busy = false, auto = true, gen = 0;
+function setQuestion() {
+  const q = HQ[qi % HQ.length];
+  $("#hKind").textContent = q.kind; $("#hStem").textContent = q.stem; $("#hMsg").textContent = "";
+  $("#hOpts").innerHTML = q.options.map((o, i) => `<button class="qo" data-i="${i}"><b></b>${esc(o)}</button>`).join("");
+}
+function openApp(i) {
+  const [name, , , locked] = ICONS[i], btn = $(`#icons .app[data-i="${i}"]`);
+  if (!locked || btn.classList.contains("free")) { btn.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], 300); return; }
+  curApp = btn;
+  document.querySelectorAll("#heroPhone .hApp").forEach(s => s.textContent = name);
+  setQuestion(); show("shield");
+}
+function answer(i) {
+  if (busy) return;
+  const q = HQ[qi % HQ.length], opts = [...document.querySelectorAll("#hOpts .qo")];
+  if (i === q.correct) {
+    busy = true; opts[i].classList.add("ok"); $("#hMsg").textContent = "";
+    const g = gen;
+    setTimeout(() => { if (g !== gen) return; show("win"); curApp && curApp.classList.add("free"); qi++; }, 600);
+    setTimeout(() => { if (g !== gen) return; show("home"); busy = false; }, 3000);
+  } else {
+    opts[i].classList.add("bad"); $("#hMsg").textContent = "Not quite. Try another answer.";
+  }
+}
+function stopAuto() {
+  if (!auto) return;
+  auto = false; gen++; busy = false; $("#heroPhone").classList.add("manual"); $("#heroHint").textContent = "Your turn. Tap any locked app";
+  document.querySelectorAll("#icons .app").forEach(b => { if (b !== curApp || !hv.win.classList.contains("on")) b.classList.remove("free"); });
+}
+$("#heroPhone").addEventListener("click", e => {
+  const real = e.isTrusted; if (real) stopAuto();
+  if (hv.win.classList.contains("on")) { if (real && !busy) show("home"); return; }
+  const t = e.target.closest("button"); if (!t) return;
+  if (real) tapAt(t);
+  if (t.classList.contains("app")) openApp(+t.dataset.i);
+  else if (t.id === "hGo") show("q");
+  else if (t.id === "hNo") show("home");
+  else if (t.classList.contains("qo")) answer(+t.dataset.i);
+});
+
 async function loop() {
-  const qos = [...hv.q.querySelectorAll(".qo")];
-  if (reduce) { show("q"); qos[0].classList.add("ok"); return; }
-  for (;;) {
-    show("home"); qos.forEach(o => o.classList.remove("ok"));
-    await wait(1500); tapAt(document.querySelector("#icons .app i")); await wait(550);
-    show("shield"); await wait(2000);
-    tapAt(hv.shield.querySelector(".sbtn")); await wait(400);
-    show("q"); await wait(2400);
-    tapAt(qos[0]); qos[0].classList.add("ok"); await wait(900);
-    show("win"); await wait(2600);
+  if (reduce) return;
+  await wait(1500);
+  while (auto) {
+    const g = gen, step = async (el, ms) => { if (!auto || g !== gen) throw 0; tapAt(el); el.click(); await wait(ms); };
+    try {
+      await step($('#icons .app[data-i="0"]'), 2100);
+      await step($("#hGo"), 2300);
+      await step(document.querySelectorAll("#hOpts .qo")[HQ[qi % HQ.length].correct], 3600);
+      if (!auto) break;
+      document.querySelectorAll("#icons .app").forEach(b => b.classList.remove("free"));
+      await wait(1300);
+    } catch { break; }
   }
 }
 loop();
