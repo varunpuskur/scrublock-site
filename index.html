@@ -93,6 +93,46 @@ h1 .l:nth-child(4) span{animation-delay:.36s;color:var(--mint)}
 .manual .win-hint{opacity:.6}
 .hmsg{font-size:12.5px;color:var(--coral);min-height:18px;margin-top:4px}
 button.sbtn{cursor:pointer}
+/* Hero question screen, matching QuizSessionView in the app */
+#hQ{padding:40px 0 0;display:flex;flex-direction:column;background:#0B1B2B;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+.aq-head{display:flex;align-items:center;justify-content:space-between;padding:0 10px 4px}
+.aq-x{width:28px;height:28px;border-radius:50%;background:#142A3F;color:rgba(255,255,255,.68);display:grid;place-items:center}
+.aq-x svg{width:11px;height:11px}
+.aq-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 0 0 1.5px rgba(255,255,255,.9);transition:background .2s,box-shadow .2s}
+.aq-dot.ok{background:var(--mint);box-shadow:none}.aq-dot.no{background:var(--coral);box-shadow:none}
+.aq-body{flex:1;overflow:hidden;padding:6px 13px 0;display:flex;flex-direction:column;gap:10px;text-align:left}
+.aq-badge{align-self:flex-start;display:flex;align-items:center;gap:4px;font-size:9px;font-weight:600;padding:4px 8px;border-radius:99px;background:#142A3F;color:var(--mint);white-space:nowrap;max-width:100%;overflow:hidden}
+.aq-badge.pri{color:var(--amber)}
+.aq-badge svg{width:11px;height:11px;flex:none}
+.aq-badge i{font-style:normal;color:rgba(255,255,255,.45)}
+.aq-stem{font-size:14px;font-weight:700;line-height:1.25;color:#fff}
+.aq-hint{display:flex;gap:5px;font-size:9.5px;line-height:1.3;color:rgba(255,255,255,.68)}
+.aq-hint:empty{display:none}
+.aq-hint svg{width:11px;height:11px;flex:none;margin-top:1px}
+#hQ #hOpts{display:flex;flex-direction:column;gap:7px}
+#hQ .qo{display:flex;align-items:center;gap:9px;margin:0;padding:8px 10px;min-height:38px;border-radius:11px;background:#142A3F;border:1px solid rgba(255,255,255,.10);font-size:11px;font-weight:500;line-height:1.25;color:#fff;text-align:left;width:100%;transition:background .15s,border-color .15s,opacity .15s}
+#hQ .qo .lt{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--mint);background:rgba(62,230,176,.14)}
+#hQ .qo .bed{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+#hQ .qo .bed span{width:25px;height:25px;border-radius:50%;background:var(--amber);display:grid;place-items:center}
+#hQ .qo .bed span svg{width:13px;height:13px}
+#hQ .qo .bed small{font-size:6px;font-weight:800;color:rgba(255,255,255,.45);letter-spacing:.02em}
+#hQ .qo .tx{flex:1}
+#hQ .qo .tx b,#hQ .qo.ok .tx b,#hQ .qo.bad .tx b{display:block;font-weight:700;font-size:11px;width:auto;height:auto;border:0;border-radius:0;margin:0;background:none}
+#hQ .qo .tx em{font-style:normal;color:rgba(255,255,255,.68);font-weight:400}
+#hQ .qo .mk{flex:none;width:15px;height:15px;display:none}
+#hQ .qo.ok{background:rgba(62,230,176,.2);border:1.5px solid var(--mint)}
+#hQ .qo.ok .lt{background:var(--mint);color:#0B1B2B}
+#hQ .qo.bad{background:rgba(255,107,107,.2);border:1.5px solid var(--coral)}
+#hQ .qo.bad .bed span{background:var(--coral)}
+#hQ .qo.ok .mk.y,#hQ .qo.bad .mk.n{display:block}
+#hQ .qo.dim{opacity:.5}
+.aq-bar{padding:8px 13px 16px;background:rgba(11,27,43,.97);min-height:46px;display:flex;align-items:center;justify-content:center;font-size:9.5px;color:rgba(255,255,255,.45);text-align:center}
+.aq-fb{width:100%;text-align:left;padding:9px 10px;border-radius:11px;background:#142A3F;border:1px solid rgba(62,230,176,.5);display:flex;align-items:center;gap:6px;color:var(--mint);font-size:12.5px;font-weight:700;animation:fbIn .3s ease-out}
+.aq-fb.no{border-color:rgba(255,107,107,.5);color:var(--coral)}
+.aq-fb svg{width:17px;height:17px;flex:none}
+.aq-fb .pt{margin-left:auto;font-size:8.5px;font-weight:700;color:#0B1B2B;background:var(--mint);padding:3px 7px;border-radius:99px}
+.aq-fb small{display:block;font-size:9px;font-weight:500;color:rgba(255,255,255,.68);margin-top:1px}
+@keyframes fbIn{from{opacity:0;transform:translateY(6px)}}
 .tap.go{animation:tap .7s ease-out}
 @keyframes tap{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .shield{background:rgba(11,27,43,.74);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);display:flex;flex-direction:column;text-align:center;padding:40px 18px 26px;transform:scale(1.04);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
@@ -259,10 +299,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
             </div>
           </div>
           <div class="view q off" id="hQ">
-            <div class="qk" id="hKind"></div>
-            <div class="qs" id="hStem"></div>
-            <div id="hOpts"></div>
-            <div class="hmsg" id="hMsg" aria-live="polite"></div>
+            <div class="aq-head"><button class="aq-x" id="hClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><span class="aq-dot" id="hDot"></span><span class="aq-x" style="visibility:hidden"></span></div>
+            <div class="aq-body">
+              <div class="aq-badge" id="hKind"></div>
+              <div class="aq-stem" id="hStem"></div>
+              <div class="aq-hint" id="hHint"></div>
+              <div id="hOpts"></div>
+            </div>
+            <div class="aq-bar" id="hBar" aria-live="polite"></div>
           </div>
           <div class="view win off" id="hWin">
             <div class="ring"></div>
@@ -427,13 +471,23 @@ document.querySelectorAll(".reveal").forEach((el, i) => { if (el.classList.conta
 const IMGDIR = "img/";
 const ICONS = [["Instagram", "radial-gradient(circle at 30% 107%,#FDF497 0%,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%)", "<path d=\"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077\" fill=\"#fff\" />", true], ["TikTok", "#000", "<path d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\" fill=\"#25F4EE\" transform=\"translate(-.6 -.5)\"/><path d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\" fill=\"#FE2C55\" transform=\"translate(.6 .5)\"/><path d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\" fill=\"#fff\"/>", true], ["YouTube", "#fff", "<path d=\"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z\" fill=\"#FF0000\" />", true], ["Snapchat", "#FFFC00", "<path d=\"M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z\" fill=\"#fff\" stroke=\"#000\" stroke-width=\".7\" stroke-linejoin=\"round\"/>", true], ["Messages", "linear-gradient(#67F57E,#0DBF2E)", "<path d=\"M12 4.2c5.1 0 9.2 3.3 9.2 7.5s-4.1 7.5-9.2 7.5c-1.2 0-2.3-.2-3.4-.5-1.2 1-3 1.8-5.2 1.9 1-.9 1.7-2 2-3.3C3.9 15.9 2.8 13.9 2.8 11.7c0-4.2 4.1-7.5 9.2-7.5z\" fill=\"#fff\"/>", false], ["ScrubLock", "IMG", "", false], ["Notion", "#fff", "<path d=\"M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z\" fill=\"#000\" />", false], ["Spotify", "#000", "<path d=\"M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z\" fill=\"#1ED760\" />", false], ["X", "#000", "<path d=\"M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z\" fill=\"#fff\" />", true], ["Reddit", "#FF4500", "<path d=\"M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z\" fill=\"#fff\" />", true], ["Maps", "#F3EFE4", "<rect width=\"24\" height=\"24\" fill=\"#F3EFE4\"/><path d=\"M0 0h13L0 11z\" fill=\"#A5DB8C\"/><path d=\"M24 24H12l12-9z\" fill=\"#8FD3F4\"/><path d=\"M15 24L20.5 0\" stroke=\"#F6C447\" stroke-width=\"2.6\"/><path d=\"M-1 18.5L25 5.5\" stroke=\"#fff\" stroke-width=\"3.4\"/><path d=\"M2 17.5L12.6 12.2\" stroke=\"#2F8CFF\" stroke-width=\"1.9\" stroke-linecap=\"round\"/><circle cx=\"15.6\" cy=\"10.6\" r=\"3.6\" fill=\"#2F8CFF\" stroke=\"#fff\" stroke-width=\"1.2\"/><path d=\"M15.6 8.4l1.8 4.3-1.8-.9-1.8.9z\" fill=\"#fff\"/>", false], ["Gmail", "#fff", "<path d=\"M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z\" fill=\"#EA4335\" />", false]];
 const HQ = [
-  { kind: "Priority", stem: "After surgery, a client has new snoring respirations and a saturation of 85%. What does the nurse do first?",
-    options: ["Open the airway with a head tilt", "Recheck the blood pressure", "Document the finding", "Give the ordered pain medicine"], correct: 0 },
-  { kind: "Pharm", stem: "An adult client's apical pulse is 54 bpm before digoxin is due. What should the nurse do?",
+  { kind: "priority", topic: "Med Surg", stem: "You just got report on four post op clients.",
+    options: ["Mr. Diaz: day 1 after hip surgery, pain 6 of 10", "Ms. Okafor: new snoring respirations, SpO2 85%", "Mr. Chen: asking for his discharge teaching", "Mrs. Patel: IV antibiotic due in 30 minutes"], correct: 1 },
+  { kind: "mcq", topic: "Pharm", stem: "An adult client's apical pulse is 54 before digoxin is due. What should the nurse do?",
     options: ["Give the dose and recheck later", "Hold the dose and notify the provider", "Give half the dose", "Check the radial pulse instead"], correct: 1 },
-  { kind: "Infection control", stem: "After caring for a client with C. diff, how should the nurse clean their hands?",
+  { kind: "mcq", topic: "Fundamentals", stem: "After caring for a client with C. diff, how should the nurse clean their hands?",
     options: ["Alcohol based hand rub", "Change gloves only", "Wash with soap and water", "Rinse with water only"], correct: 2 }
 ];
+const SVG = {
+  mcq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9.5"/><path d="M8 9h8M8 12h8M8 15h5" stroke-linecap="round"/></svg>',
+  pri: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="7" r="3.2"/><circle cx="16.5" cy="8" r="2.7"/><path d="M2.5 19c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6zM13.5 19c.2-2.7-.6-4.4-1.7-5.4 1.2-.7 2.6-1 4.2-.6 2.6.6 4.4 2.8 4.4 6z"/></svg>',
+  bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" stroke-linejoin="round"/></svg>',
+  person: '<svg viewBox="0 0 24 24" fill="#0B1B2B"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/></svg>',
+  yes: '<svg class="mk y" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3EE6B0"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0B1B2B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  no: '<svg class="mk n" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FF6B6B"/><path d="M8 8l8 8M16 8l-8 8" stroke="#0B1B2B" stroke-width="2.6" stroke-linecap="round"/></svg>'
+};
+const PRAISE = ["Nailed it.", "Charted and correct.", "Textbook.", "Clean catch.", "That's the one."];
+const MISS = ["Not quite.", "Close, but no.", "Good miss to make here.", "Let's chart that one."];
 const lockSvg = '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="#3a2a00" stroke-width="3" fill="none"/><rect x="4" y="11" width="16" height="11" rx="2" fill="#3a2a00"/></svg>';
 $("#icons").innerHTML = ICONS.map(([n, bg, g, locked], i) =>
   `<button class="app" data-i="${i}" aria-label="${n}${locked ? ", locked" : ""}"><i style="background:${bg === "IMG" ? "#0B1B2B" : bg}">${bg === "IMG" ? `<img src="${IMGDIR}app-icon.png" alt="">` : `<svg viewBox="${n === "Maps" ? "0 0 24 24" : n === "Messages" ? "0 0 24 24" : "-3.2 -3.2 30.4 30.4"}">${g}</svg>`}</i>${locked ? `<span class="lk">${lockSvg}</span>` : ""}${n}</button>`).join("");
@@ -463,9 +517,22 @@ function show(name) {
 
 let qi = 0, curApp = null, busy = false, auto = true, gen = 0;
 function setQuestion() {
-  const q = HQ[qi % HQ.length];
-  $("#hKind").textContent = q.kind; $("#hStem").textContent = q.stem; $("#hMsg").textContent = "";
-  $("#hOpts").innerHTML = q.options.map((o, i) => `<button class="qo" data-i="${i}"><b></b>${esc(o)}</button>`).join("");
+  const q = HQ[qi % HQ.length], pri = q.kind === "priority";
+  $("#hKind").className = "aq-badge" + (pri ? " pri" : "");
+  $("#hKind").innerHTML = (pri ? SVG.pri + "Who do you see first?" : SVG.mcq + "Pick one") + ` <i>· ${esc(q.topic)}</i>`;
+  $("#hStem").textContent = q.stem;
+  $("#hHint").innerHTML = pri ? SVG.bulb + "Ask who is unstable, unexpected or at risk right now." : "";
+  $("#hOpts").innerHTML = q.options.map((o, i) => {
+    let lead, text;
+    if (pri) {
+      const [name, ...rest] = o.split(":");
+      lead = `<span class="bed"><span>${SVG.person}</span><small>BED ${i + 1}</small></span>`;
+      text = `<b>${esc(name)}</b><em>${esc(rest.join(":").trim())}</em>`;
+    } else { lead = `<span class="lt">${"ABCD"[i]}</span>`; text = esc(o); }
+    return `<button class="qo" data-i="${i}">${lead}<span class="tx">${text}</span>${SVG.yes}${SVG.no}</button>`;
+  }).join("");
+  $("#hDot").className = "aq-dot";
+  $("#hBar").innerHTML = pri ? "Tap the patient you'd see first" : "Tap your answer";
 }
 function openApp(i) {
   const [name, , , locked] = ICONS[i], btn = $(`#icons .app[data-i="${i}"]`);
@@ -474,16 +541,22 @@ function openApp(i) {
   document.querySelectorAll("#heroPhone .hApp").forEach(s => s.textContent = name);
   setQuestion(); show("shield");
 }
+let misses = 0;
 function answer(i) {
   if (busy) return;
   const q = HQ[qi % HQ.length], opts = [...document.querySelectorAll("#hOpts .qo")];
+  if (opts[i].classList.contains("bad")) return;
   if (i === q.correct) {
-    busy = true; opts[i].classList.add("ok"); $("#hMsg").textContent = "";
+    busy = true;
+    opts.forEach((o, k) => o.classList.toggle("dim", k !== i && !o.classList.contains("bad")));
+    opts[i].classList.add("ok"); $("#hDot").className = "aq-dot ok";
+    $("#hBar").innerHTML = `<div class="aq-fb">${SVG.yes.replace('class="mk y"', "")}${PRAISE[qi % PRAISE.length]}<span class="pt">Patient +4</span></div>`;
     const g = gen;
-    setTimeout(() => { if (g !== gen) return; show("win"); curApp && curApp.classList.add("free"); qi++; }, 600);
-    setTimeout(() => { if (g !== gen) return; show("home"); busy = false; }, 3000);
+    setTimeout(() => { if (g !== gen) return; show("win"); curApp && curApp.classList.add("free"); qi++; }, 1300);
+    setTimeout(() => { if (g !== gen) return; show("home"); busy = false; }, 3700);
   } else {
-    opts[i].classList.add("bad"); $("#hMsg").textContent = "Not quite. Try another answer.";
+    opts[i].classList.add("bad"); $("#hDot").className = "aq-dot no";
+    $("#hBar").innerHTML = `<div class="aq-fb no">${SVG.no.replace('class="mk n"', "")}<span>${MISS[misses++ % MISS.length]}<small>Pick again to unlock.</small></span></div>`;
   }
 }
 function stopAuto() {
@@ -499,7 +572,7 @@ $("#heroPhone").addEventListener("click", e => {
   if (real) tapAt(t);
   if (t.classList.contains("app")) openApp(+t.dataset.i);
   else if (t.id === "hGo") show("q");
-  else if (t.id === "hNo") show("home");
+  else if (t.id === "hNo" || t.id === "hClose") show("home");
   else if (t.classList.contains("qo")) answer(+t.dataset.i);
 });
 
