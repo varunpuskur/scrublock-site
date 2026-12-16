@@ -1,0 +1,26 @@
+:root{--bg:#050E18;--card:#102336;--line:#1C3349;--ink:#EAF2F7;--dim:#93A7B8;--mint:#3EE6B0;--amber:#FFC857}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--mint)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
+.brand img{width:34px;height:34px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--mint);color:#04241A;font-weight:700;font-size:15px;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.1;letter-spacing:-.02em;margin-bottom:10px}
+h2{font-size:22px;margin:40px 0 10px}
+h3{font-size:18px;margin:24px 0 6px}
+p,ul{margin:10px 0;color:#C9D6E0}
+ul{padding-left:22px}
+li{margin:6px 0}
+b,strong{color:var(--ink)}
+.meta{color:var(--dim);font-size:15px}
+.warn{margin:24px 0;padding:16px 18px;border-radius:16px;background:rgba(255,200,87,.1);border:1px solid rgba(255,200,87,.35);color:#FFE3A6}
+.warn b{color:#FFE3A6}
+.card{margin:18px 0;padding:18px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 10px;border-top:1px solid var(--line)}
+.tbl th{color:var(--dim);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:640px){.tbl thead{display:none}.tbl tr{display:block;padding:10px 0;border-top:1px solid var(--line)}.tbl td{display:block;border:0;padding:4px 0}.tbl td:before{content:attr(data-h);display:block;color:var(--dim);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}}
+footer{border-top:1px solid var(--line);padding:24px;color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer div{display:flex;gap:16px}
