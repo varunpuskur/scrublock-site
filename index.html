@@ -3,12 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ScrubLock: one question between you and the scroll</title>
-<meta name="description" content="ScrubLock locks your distracting apps. To open one, answer a question written from your own nursing lecture notes. Try it in your browser.">
+<title>ScrubLock: study your nursing notes to unlock your apps</title>
+<meta name="description" content="ScrubLock locks distracting apps until you answer a practice question written from your own nursing lecture notes. Try one now, then join the free iPhone beta.">
+<link rel="canonical" href="https://scrublock.app/">
 <meta name="theme-color" content="#050E18">
-<meta property="og:title" content="ScrubLock: one question between you and the scroll">
-<meta property="og:description" content="Lock your apps behind questions from your own nursing notes. Try a sample lecture in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ScrubLock">
+<meta property="og:url" content="https://scrublock.app/">
+<meta property="og:title" content="ScrubLock: study your nursing notes to unlock your apps">
+<meta property="og:description" content="Distracting apps stay locked until you answer a question from your own lecture notes. Try one in your browser.">
+<meta property="og:image" content="https://scrublock.app/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pip, the ScrubLock patient mascot, next to the words: one question between you and the scroll">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ScrubLock: study your nursing notes to unlock your apps">
+<meta name="twitter:description" content="Distracting apps stay locked until you answer a question from your own lecture notes. Try one in your browser.">
+<meta name="twitter:image" content="https://scrublock.app/img/og.png">
 <link rel="icon" href="img/study.svg">
+<link rel="apple-touch-icon" href="img/app-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -220,6 +233,47 @@ h2 em,h3 em{font-style:normal;color:var(--mint)}
 .why strong{display:block;margin-bottom:3px;font-size:14px}
 .why .src{margin-top:8px;padding:8px 10px;border-radius:9px;background:rgba(255,200,87,.12);color:#FFE3A6;font-size:12.5px}
 .hint{margin-top:22px;font-size:14px;color:var(--dim);text-align:center}
+/* Hero additions */
+.ctas-note{flex-basis:100%;font-size:14px;color:var(--dim);margin-top:2px}
+.ctas-note b{color:var(--mint);font-weight:700}
+.proof{display:flex;gap:10px;align-items:flex-start;max-width:540px;margin:-8px 0 26px;padding:12px 14px;border-radius:14px;background:rgba(255,200,87,.08);border:1px solid rgba(255,200,87,.28);color:#FFE3A6;font-size:15px;line-height:1.4;opacity:0;animation:fade .8s .58s forwards}
+.proof svg{flex:none;width:20px;height:20px;margin-top:1px}
+.tagline{font-size:clamp(20px,2.2vw,28px);color:var(--mint);margin-top:16px;line-height:1.1;opacity:0;animation:fade .8s .45s forwards}
+h1.vb{font-size:min(100px,10.2cqi)}
+/* Demo: quick unlock and practice mode */
+.demo-phone{text-align:center;scroll-margin-top:76px}
+.modes{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg2);border:1.5px solid var(--line);margin-bottom:18px}
+.mode{min-height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:700;color:var(--dim)}
+.mode[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+#dv{text-align:left}
+.lock-chip{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:12px;background:rgba(255,200,87,.14);color:var(--amber);font-size:12px;font-weight:700;line-height:1.3;margin-bottom:12px}
+.lock-chip svg{width:14px;height:14px;flex:none}
+.d-c .sbtn.ghost{padding:8px 16px;color:var(--mint)}
+.d-c .lnk{font-size:12.5px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+.d-c .fine-dim{font-size:11.5px;color:var(--dim);opacity:.85}
+.timer{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;font-size:44px;font-weight:600;color:var(--mint);line-height:1}
+.d-c.unl{position:relative}
+.d-c.unl .ring{top:50%;margin:-150px 0 0 -75px}
+.d-c.unl.on .ring{animation:ringo 1s ease-out}
+.why .src b{color:var(--amber)}
+.try-note{margin-top:14px;font-size:13.5px;color:var(--dim)}
+.try-note b{color:var(--mint)}
+.notes-col .lectures{margin:0 0 26px}
+.review-note{margin-top:22px;font-size:13px;color:var(--dim);max-width:520px}
+/* FAQ */
+.faq{max-width:860px;margin-top:44px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-size:19px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:none;color:var(--mint);font-size:28px;font-weight:400;line-height:1;transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.faq .a{padding:0 0 24px;color:var(--dim);font-size:16.5px;max-width:720px}
+.faq .a p+p,.faq .a ul+p,.faq .a p+ul{margin-top:10px}
+.faq .a ul{padding-left:20px}
+.faq .a b{color:var(--ink);font-weight:600}
+.faq a,footer a{color:var(--mint)}
 
 .pip-sec{background:#03080F;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px}
@@ -262,20 +316,41 @@ h2 em,h3 em{font-style:normal;color:var(--mint)}
 .beta.done .thanks{display:block}
 .final .beta .thanks img{width:110px;margin:0 auto 10px;animation:none}
 .beta .thanks h3{color:var(--mint)}
+.beta .tf{font-size:14px;color:var(--dim);margin-top:12px;line-height:1.5}
+.beta .tf b{color:var(--ink);font-weight:600}
+.beta .more{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);text-align:left}
+.beta .more h4{font-size:16px;font-weight:700}
+.beta .more p.sub{margin-bottom:4px}
+.beta .more button{width:100%;justify-content:center;margin-top:16px;cursor:pointer;font-size:15px}
+.beta .more.saved form{display:none}
+.beta .more .ok{display:none;color:var(--mint);font-weight:600}
+.beta .more.saved .ok{display:block}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--dim);font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.flinks{display:flex;flex-wrap:wrap;gap:18px}
 
 @media(max-width:900px){
   .hero{padding-top:96px}
   .hero-in{grid-template-columns:minmax(0,1fr)}
   .hero .phone{width:min(270px,70vw);margin-top:20px}
-  .stage{grid-template-columns:minmax(0,1fr);gap:48px}
+  .stage{grid-template-columns:minmax(0,1fr);gap:40px}
+  .stage .demo-phone{order:-1}
   .paper{padding:28px 18px 28px 54px;transform:rotate(-1deg);background-image:linear-gradient(90deg,transparent 38px,#F3A6A6 38px,#F3A6A6 40px,transparent 40px),repeating-linear-gradient(transparent 0 31px,#D6E3EE 31px 32px)}
   .prom-row{grid-template-columns:minmax(0,1fr);gap:12px}
   section.s{padding:84px 0}
   nav .pill.line{display:none}
+  .ctas-note{margin-top:0}
 }
-@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}h1 .l span,.lede,.ctas{transform:none;opacity:1}.reveal{opacity:1;transform:none}.ecg path{stroke-dashoffset:0}}
+@media(max-width:520px){
+  .hero{min-height:0;padding:92px 0 40px}
+  .lede{margin:20px 0 22px}
+  .proof{font-size:14px;margin:-4px 0 22px}
+  .modes{display:flex;width:100%}
+  .mode{flex:1;padding:0 8px;font-size:14px}
+  .mode .xl{display:none}
+  #demo{padding-top:64px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}h1 .l span,.lede,.ctas,.proof,.tagline{transform:none;opacity:1}.reveal{opacity:1;transform:none}.ecg path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -283,8 +358,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <nav id="nav">
   <a class="brand" href="#top"><img src="img/study.svg" alt="">ScrubLock</a>
   <div style="display:flex;gap:10px">
-    <a class="pill line" href="#pip">Meet Pip</a>
-    <a class="pill mint" href="#beta">Join the beta</a>
+    <a class="pill line" href="#faq">FAQ</a>
+    <a class="pill mint" href="#beta" data-ev="nav_beta">Join the free beta</a>
   </div>
 </nav>
 
@@ -294,11 +369,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap hero-in">
     <div class="hl">
       <div class="tag lbl">For nursing students. iPhone app coming soon.</div>
-      <h1 class="wide"><span class="l"><span>One question</span></span><span class="l"><span>between you</span></span><span class="l"><span>and the</span></span><span class="l"><span>scroll.</span></span></h1>
+      <!-- Headline A/B: ?h=b (or ?v=b) shows variant B; A is the default. The current headline stays as B's tagline. -->
+      <h1 class="wide" id="hA"><span class="l"><span>One question</span></span><span class="l"><span>between you</span></span><span class="l"><span>and the</span></span><span class="l"><span>scroll.</span></span></h1>
+      <template id="hB"><h1 class="wide vb"><span class="l"><span>Your nursing</span></span><span class="l"><span>notes are now</span></span><span class="l"><span>your TikTok</span></span><span class="l"><span>password.</span></span></h1><p class="tagline wide">One question between you and the scroll.</p></template>
+      <script>{const q=new URLSearchParams(location.search),v=(q.get("h")||q.get("v")||"").toLowerCase();window.slVariant=v==="b"?"b":"a";if(window.slVariant==="b")document.getElementById("hA").replaceWith(document.getElementById("hB").content.cloneNode(true));}</script>
       <p class="lede">ScrubLock locks the apps that eat your study time. To open one, you answer a question <b>written from your own lecture notes.</b> Get it right and scroll for 15 minutes, guilt free.</p>
+      <p class="proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Every answer shows the exact line in your notes it came from, so you can check it yourself.</span></p>
       <div class="ctas">
-        <a class="pill mint" href="#demo">Try it with a sample lecture</a>
-        <a class="pill line" href="#how">How it works</a>
+        <a class="pill mint" href="#try" data-ev="hero_try">Try one question</a>
+        <a class="pill line" href="#beta" data-ev="hero_beta">Join the free beta</a>
+        <p class="ctas-note"><b>Free iPhone beta</b> · Full Pro while we test</p>
       </div>
     </div>
     <div class="hero-demo">
@@ -348,27 +428,34 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="vital" style="--c:var(--mint)"><div class="top lbl"><span>To unlock</span><span>Q</span></div><strong class="mono">1</strong><span>question from your notes, or 3 in hard mode</span></div>
     <div class="vital" style="--c:var(--cyan)"><div class="top lbl"><span>Break</span><span>min</span></div><strong class="mono">15</strong><span>then the app locks again</span></div>
     <div class="vital" style="--c:var(--amber)"><div class="top lbl"><span>Formats</span><span>types</span></div><strong class="mono">5</strong><span>priority, select all, med math and more</span></div>
-    <div class="vital" style="--c:var(--pink)"><div class="top lbl"><span>Emergency</span><span>per wk</span></div><strong class="mono">1</strong><span>pass for rides and clinical texts</span></div>
+    <div class="vital" style="--c:var(--pink)"><div class="top lbl"><span>Free breaks</span><span>per day</span></div><strong class="mono">3</strong><span>then each extra one costs Pip health</span></div>
   </div>
 </div>
 
 <section class="s" id="demo">
   <div class="wrap">
     <div class="reveal">
-      <h2 class="wide">Your turn.<br><em>Pick a lecture.</em></h2>
-      <p class="kick">These are sample notes. In the app you paste yours, upload slides or snap a photo of a handout, and the questions come from them.</p>
+      <h2 class="wide">Your turn.<br><em>Try one question.</em></h2>
+      <p class="kick">Instagram is locked. Answer one sample question to unlock it. In the app, the questions come from your own notes: paste them, upload slides or snap a photo of a handout.</p>
     </div>
-    <div class="lectures" id="lectures" role="group" aria-label="Sample lectures"></div>
     <div class="stage">
-      <div class="paper reveal" id="paper" aria-label="Lecture notes"></div>
-      <div class="demo-phone reveal">
+      <div class="notes-col reveal">
+        <div class="lectures" id="lectures" role="group" aria-label="Sample lectures"></div>
+        <div class="paper" id="paper" aria-label="Sample lecture notes"></div>
+        <p class="review-note">Sample notes and questions were written for this demo. Always check them against your own course materials.</p>
+      </div>
+      <div class="demo-phone" id="try">
+        <div class="modes" role="group" aria-label="Demo mode">
+          <button class="mode" data-mode="quick" aria-pressed="true">Quick unlock<span class="xl">: 1 question</span></button>
+          <button class="mode" data-mode="practice" aria-pressed="false">Practice mode<span class="xl">: full quiz</span></button>
+        </div>
         <div class="phone">
           <div class="screen">
             <div class="island"></div>
             <div class="view" id="dv" aria-live="polite"></div>
           </div>
         </div>
-        <p class="hint">Answer on the phone. The line it came from lights up in the notes.</p>
+        <p class="hint">After you answer, the line it came from lights up in the notes.</p>
       </div>
     </div>
   </div>
@@ -378,22 +465,59 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <div class="reveal">
       <h2 class="wide">Meet Pip,<br><em>your patient.</em></h2>
-      <p class="kick">Pip's vitals follow your studying. Answer questions and Pip thrives. Scroll all night and Pip gets a little rough. No alarms, no guilt trips, and nobody dies.</p>
+      <p class="kick">Pip's health follows your studying. Correct answers and study sessions lift it. Pip loses health for a missed study day, or for breaks past 3 a day. Clinical days and sleep never count against you, and Pip never dies.</p>
     </div>
     <div class="moods">
-      <div class="mood reveal" style="--c:var(--mint)"><div class="top lbl"><span style="text-transform:none">SpO2</span><span>Pip</span></div><img src="img/thriving.svg" alt="Pip thriving"><strong class="mono">98<small style="font-size:.4em">%</small></strong><span>Thriving</span></div>
-      <div class="mood reveal" style="--c:var(--cyan)"><div class="top lbl"><span style="text-transform:none">SpO2</span><span>Pip</span></div><img src="img/okay.svg" alt="Pip stable"><strong class="mono">94<small style="font-size:.4em">%</small></strong><span>Stable</span></div>
-      <div class="mood reveal" style="--c:var(--amber)"><div class="top lbl"><span style="text-transform:none">SpO2</span><span>Pip</span></div><img src="img/meh.svg" alt="Pip tired"><strong class="mono">90<small style="font-size:.4em">%</small></strong><span>Needs a study break</span></div>
-      <div class="mood reveal" style="--c:var(--coral)"><div class="top lbl"><span style="text-transform:none">SpO2</span><span>Pip</span></div><img src="img/critical.svg" alt="Pip unwell"><strong class="mono">86<small style="font-size:.4em">%</small></strong><span>Please open your notes</span></div>
+      <div class="mood reveal" style="--c:var(--mint)"><div class="top lbl"><span>Health</span><span>Pip</span></div><img src="img/thriving.svg" alt="Pip thriving"><strong class="mono">96</strong><span><b style="color:var(--ink);font-weight:600">Thriving.</b> Studied today</span></div>
+      <div class="mood reveal" style="--c:var(--cyan)"><div class="top lbl"><span>Health</span><span>Pip</span></div><img src="img/okay.svg" alt="Pip stable"><strong class="mono">74</strong><span><b style="color:var(--ink);font-weight:600">Stable.</b> A good day or two of studying</span></div>
+      <div class="mood reveal" style="--c:var(--amber)"><div class="top lbl"><span>Health</span><span>Pip</span></div><img src="img/meh.svg" alt="Pip on watch"><strong class="mono">48</strong><span><b style="color:var(--ink);font-weight:600">Watch.</b> A missed study day or a few extra breaks</span></div>
+      <div class="mood reveal" style="--c:var(--coral)"><div class="top lbl"><span>Health</span><span>Pip</span></div><img src="img/critical.svg" alt="Pip needs you"><strong class="mono">22</strong><span><b style="color:var(--ink);font-weight:600">Needs you.</b> One good study session brings Pip back</span></div>
     </div>
   </div>
 </section>
 
 <section class="s">
   <div class="wrap">
-    <div class="prom-row reveal"><h3 class="wide">Built from <em>your</em> notes.</h3><p>Every answer shows the exact line it came from, so you can check it against your lecture. No mystery question bank.</p></div>
+    <div class="prom-row reveal"><h3 class="wide">Built from <em>your</em> notes.</h3><p>Paste notes, upload slides or snap a handout. Questions are written only from what's in them, and you can review the text before anything is sent. No mystery question bank.</p></div>
     <div class="prom-row reveal"><h3 class="wide">Questions that <em>feel like exam day.</em></h3><div><p>The formats your exams use, each with a short why.</p><div class="types"><span>Priority</span><span>Select all that apply</span><span>Multiple choice</span><span>Med math</span><span>Flash cards</span></div></div></div>
     <div class="prom-row reveal"><h3 class="wide">Always <em>a way out.</em></h3><p>A short pause before each unlock, a weekly emergency pass for rides and clinical texts, a daily limit if you want one, and one button that turns every block off.</p></div>
+  </div>
+</section>
+
+<section class="s" id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <h2 class="wide reveal">Questions,<br><em>answered.</em></h2>
+    <div class="faq">
+      <details><summary>What does it cost?</summary><div class="a">
+        <p>The beta is free, and <b>beta testers get full Pro free while we test.</b></p>
+        <p>After launch, the free plan includes 10 decks made from your own notes. Pro is planned at $34.99 a year with a 3 day free trial, or $7.99 a month. You'll always see the price in the App Store before you pay, and you can cancel any time in iOS Settings.</p>
+      </div></details>
+      <details><summary>What happens to my notes?</summary><div class="a">
+        <p>Text from notes you import is sent to our server and passed to Anthropic's Claude AI to write your questions. <b>We don't store your notes</b> and never write them to our logs. Photos and files are read on your phone; only the text is sent, and you can review and edit it first.</p>
+        <p><b>Never upload anything that could identify a real patient</b>, like names, initials, birthdays, room or record numbers. ScrubLock flags lines that look like patient details so you can delete them.</p>
+        <p>There are no accounts, ads or tracking in the app. Read the full <a href="privacy/">privacy policy</a>.</p>
+      </div></details>
+      <details><summary>Can I still get into my apps when I really need to?</summary><div class="a">
+        <ul>
+          <li><b>Weekly emergency pass:</b> one unlock a week with no question, for rides, directions or a clinical text that can't wait.</li>
+          <li><b>Short pause:</b> a few seconds before each unlock, so you choose on purpose.</li>
+          <li><b>Daily limit:</b> optional, if you want a cap on breaks.</li>
+          <li><b>Turn off every block:</b> one button in the app, and you can also turn off Screen Time access in iOS Settings at any time.</li>
+        </ul>
+        <p>You pick which apps are blocked, and you can change the list any time.</p>
+      </div></details>
+      <details><summary>Can AI written questions be wrong?</summary><div class="a">
+        <p>Yes. That's why <b>every answer shows the exact line from your notes it came from</b>, so you can check it against your lecture. Questions are only as good as the notes they come from, and ScrubLock is a study tool, not clinical guidance. Always go by your course materials and instructors.</p>
+        <p>The sample notes and questions on this page were written for the demo and haven't been reviewed by a nursing educator.</p>
+      </div></details>
+      <details><summary>What if a question is bad?</summary><div class="a">
+        <p>Tap <b>Report</b> on any question and pick what's wrong: the answer is wrong, it's unclear, or it's not in your notes. The card is pulled right away and never counts against you, even at the lock screen. You can fix or delete it later in Notes. Reports stay on your phone.</p>
+        <p>Spotted a problem with a sample question on this page? Email <a href="mailto:support@scrublock.app">support@scrublock.app</a>.</p><!-- TODO: confirm support@scrublock.app forwarding is set up before pushing -->
+      </div></details>
+      <details><summary>Does it work on Android?</summary><div class="a">
+        <p>Not yet. ScrubLock uses Apple's Screen Time to block apps, so it's iPhone only for now.</p>
+      </div></details>
+    </div>
   </div>
 </section>
 
@@ -401,48 +525,65 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap reveal">
     <img src="img/celebrate.svg" alt="Pip celebrating">
     <h2 class="wide">Study first.<br><em>Scroll after.</em></h2>
-    <p class="kick" style="margin:18px auto 0">ScrubLock is coming soon to iPhone. Join the free beta and get it first.</p>
+    <p class="kick" style="margin:18px auto 0">ScrubLock is coming soon to iPhone. Join the free beta and get full Pro while we test.</p>
     <div class="beta" id="beta">
       <form id="betaForm" novalidate>
-        <h3>Join the beta</h3>
-        <p class="sub">Free Pro for the whole beta. We'll email you the TestFlight link when it's ready.</p>
+        <h3>Join the free beta</h3>
+        <p class="sub">Full Pro free for the whole beta. Just your email.</p>
         <label for="bEmail">Email</label>
-        <input id="bEmail" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@school.edu">
-        <div class="row2">
-          <div>
-            <label for="bProgram">Program <span class="opt-note">(optional)</span></label>
-            <select id="bProgram" name="program">
-              <option value="">Choose one</option>
-              <option>BSN</option><option>ADN</option><option>Accelerated BSN</option><option>LPN or LVN</option><option>Graduated, studying for boards</option><option>Other</option>
-            </select>
-          </div>
-          <div>
-            <label for="bExam">Next big exam <span class="opt-note">(optional)</span></label>
-            <input id="bExam" name="exam_month" type="month">
-          </div>
-        </div>
+        <input id="bEmail" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
         <div class="hp" aria-hidden="true"><label for="bSite">Leave this empty</label><input id="bSite" name="website" tabindex="-1" autocomplete="off"></div>
-        <button class="pill mint" type="submit" id="bGo">Get early access</button>
+        <button class="pill mint" type="submit" id="bGo">Join the free beta</button>
         <p class="msg" id="bMsg" role="status" aria-live="polite"></p>
-        <p class="fine">Needs an iPhone. We only use your email for the beta and launch news, never share it, and you can ask us to remove it any time.</p>
+        <p class="tf"><b>How you'll get it:</b> through TestFlight, Apple's free app for trying beta apps. We'll email you an invite link when your spot opens.</p>
+        <p class="fine">Needs an iPhone. We only use your email for the beta and launch news, never share it, and you can ask us to remove it any time. <a href="privacy/" style="color:inherit">Privacy</a></p>
       </form>
       <div class="thanks" id="bThanks" tabindex="-1">
         <img src="img/thriving.svg" alt="">
         <h3>You're on the list!</h3>
         <p class="sub">Watch for an email from Apple's TestFlight with your invite. Pip is saving you a seat.</p>
+        <div class="more" id="bMore">
+          <form id="moreForm" novalidate>
+            <h4>Two quick questions <span class="opt-note">(optional)</span></h4>
+            <p class="sub">They help us send invites before your exams and tune the sample questions.</p>
+            <div class="row2">
+              <div>
+                <label for="bProgram">Program</label>
+                <select id="bProgram" name="program">
+                  <option value="">Choose one</option>
+                  <option>BSN</option><option>ADN</option><option>Accelerated BSN</option><option>LPN or LVN</option><option>Graduated, studying for boards</option><option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="bExam">Next big exam</label>
+                <input id="bExam" name="exam_month" type="month">
+              </div>
+            </div>
+            <button class="pill line" type="submit" id="mGo">Save</button>
+            <p class="msg" id="mMsg" role="status" aria-live="polite"></p>
+          </form>
+          <p class="ok" role="status">Saved. Thanks!</p>
+        </div>
       </div>
     </div>
-    <div class="ctas"><a class="pill line" href="#demo">Try the demo first</a></div>
+    <div class="ctas"><a class="pill line" href="#try" data-ev="final_try">Try one question</a></div>
   </div>
 </section>
 
-<footer><div class="wrap"><span>© 2026 ScrubLock</span><span>Sample questions are for practice only. Always check them against your course materials. ScrubLock is a study tool, not clinical guidance.</span></div></footer>
+<footer><div class="wrap"><span>© 2026 ScrubLock</span><div class="flinks"><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="support/">Support</a></div><span>Sample questions are for practice only. Always check them against your course materials. ScrubLock is a study tool, not clinical guidance.</span></div></footer>
 
 <script>
+// Funnel hooks. No analytics tool is loaded. To add one later, set window.slTrack to a function
+// (name, props) that forwards events. Never put emails or other personal details in props.
+window.slTrack = window.slTrack || function () {};
+window.slEvent = (name, props = {}) => { try { window.slTrack(name, { variant: window.slVariant, ...props }); } catch {} };
+document.addEventListener("click", e => { const a = e.target.closest("[data-ev]"); if (a) slEvent(a.dataset.ev); });
 {
 const BETA_URL = "https://rgzfnopbfcyiofeehzaj.supabase.co/functions/v1/beta-signup";
 const form = document.getElementById("betaForm"), msg = document.getElementById("bMsg"), go = document.getElementById("bGo");
 const ref = (new URLSearchParams(location.search).get("ref") || "").slice(0, 60);
+let savedEmail = "";
+const post = body => fetch(BETA_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const email = form.email.value.trim();
@@ -451,12 +592,14 @@ form.addEventListener("submit", async e => {
     msg.className = "msg err"; msg.textContent = "Check your email address."; form.email.focus(); return;
   }
   go.disabled = true; go.textContent = "Saving your seat…";
+  slEvent("beta_submit");
   try {
-    const res = await fetch(BETA_URL, { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ email, program: form.program.value, exam_month: form.exam_month.value, source: ref, website: form.website.value }) });
+    const res = await post({ email, source: ref, website: form.website.value });
     if (res.ok) {
+      savedEmail = email;
       document.getElementById("beta").classList.add("done");
       document.getElementById("bThanks").focus();
+      slEvent("beta_success");
       return;
     }
     msg.className = "msg err";
@@ -465,14 +608,34 @@ form.addEventListener("submit", async e => {
   } catch {
     msg.className = "msg err"; msg.textContent = "You look offline. Try again when you're connected.";
   }
-  go.disabled = false; go.textContent = "Get early access";
+  go.disabled = false; go.textContent = "Join the free beta";
+});
+// Thanks step: optional program and exam month, sent to the same function, which updates the row for this email.
+const more = document.getElementById("moreForm"), mMsg = document.getElementById("mMsg"), mGo = document.getElementById("mGo");
+more.addEventListener("submit", async e => {
+  e.preventDefault();
+  const program = more.program.value, exam_month = more.exam_month.value;
+  mMsg.className = "msg"; mMsg.textContent = "";
+  if (!program && !exam_month) { mMsg.textContent = "Pick at least one, or skip it. You're already on the list."; return; }
+  if (!savedEmail) return;
+  mGo.disabled = true; mGo.textContent = "Saving…";
+  try {
+    const res = await post({ email: savedEmail, program, exam_month, source: ref });
+    if (res.ok) { document.getElementById("bMore").classList.add("saved"); slEvent("beta_details_saved"); return; }
+    mMsg.className = "msg err"; mMsg.textContent = "That didn't save. You're still on the list.";
+  } catch {
+    mMsg.className = "msg err"; mMsg.textContent = "You look offline. You're still on the list.";
+  }
+  mGo.disabled = false; mGo.textContent = "Save";
 });
 }
 </script>
 <script>
 {
+// Answer positions are mixed on purpose (single answer: C, D, C, D, B, B, A; select all sets differ),
+// and the right answer is not always the longest option. `quick` is the card used for the one question unlock.
 const LECTURES = [
-  { id: "medsurg", label: "Med Surg: chest tubes and COPD", title: "Med Surg, week 6", sub: "Chest tubes and COPD",
+  { id: "medsurg", label: "Med Surg: chest tubes and COPD", title: "Med Surg, week 6", sub: "Chest tubes and COPD", quick: 0,
     lines: ["#Chest tubes",
       "Tidaling in the water seal chamber with breathing is expected; it means the system is patent.",
       "Continuous bubbling in the water seal chamber suggests an air leak.",
@@ -480,22 +643,22 @@ const LECTURES = [
       "If the tube disconnects, place the end in sterile water.",
       "Notify the provider if drainage is more than 100 mL in an hour.",
       "#COPD",
-      "Target oxygen saturation is 88 to 92%.",
+      "Target oxygen saturation is 88 to 92% unless the provider orders a different range.",
       "Pursed lip breathing helps keep the airways open.",
       "Sit upright and lean forward (tripod position) to ease breathing."],
     cards: [
       { kind: "Multiple choice", stem: "A client's chest tube shows continuous bubbling in the water seal chamber. What should the nurse suspect?",
-        options: ["An air leak in the system", "An expected finding with each breath", "The lung has fully reexpanded", "The drainage system is too low"],
-        correct: [0], why: "Constant bubbling in the water seal chamber points to an air leak. Gentle rise and fall with breathing (tidaling) is expected.", src: [2] },
+        options: ["An expected finding with each breath", "The lung has fully reexpanded", "An air leak in the system", "The drainage system is positioned too low"],
+        correct: [2], why: "Constant bubbling in the water seal chamber points to an air leak. Gentle rise and fall with breathing (tidaling) is expected.", src: [2] },
       { kind: "Select all that apply", stem: "Which actions are correct for a client with a chest tube? Select all that apply.",
-        options: ["Keep the drainage system below the chest", "Place a disconnected tube end in sterile water", "Raise the drainage system onto the bed", "Notify the provider for more than 100 mL in an hour", "Clamp the tube whenever tidaling is seen"],
-        correct: [0, 1, 3], why: "Below the chest keeps drainage flowing, sterile water makes a quick seal, and heavy drainage needs the provider. Tidaling is expected, so it is never a reason to clamp.", src: [3, 4, 5] },
-      { kind: "Multiple choice", stem: "A client with COPD has a saturation of 90% on 2 L by nasal cannula. What is the best action?",
-        options: ["Keep the current oxygen; 90% is on target", "Increase oxygen to reach 98%", "Remove the oxygen right away", "Call a rapid response"],
-        correct: [0], why: "The notes give a target of 88 to 92%, so 90% is on target and more oxygen is not needed.", src: [7] } ] },
-  { id: "pharm", label: "Pharm: digoxin and warfarin", title: "Pharm, week 4", sub: "Cardiac meds and anticoagulants",
+        options: ["Raise the drainage system onto the bed so it is easier to see", "Keep the drainage system below the chest", "Clamp the tube whenever tidaling is seen", "Place a disconnected tube end in sterile water", "Notify the provider for more than 100 mL in an hour"],
+        correct: [1, 3, 4], why: "Below the chest keeps drainage flowing, sterile water makes a quick seal, and heavy drainage needs the provider. Tidaling is expected, so it is never a reason to clamp.", src: [3, 4, 5] },
+      { kind: "Multiple choice", stem: "A client with COPD has a saturation of 90% on 2 L by nasal cannula. The ordered target is 88 to 92%. What should the nurse do?",
+        options: ["Call a rapid response", "Increase the oxygen until the saturation reaches 98% or higher", "Remove the oxygen right away", "Leave the oxygen at 2 L; 90% is in range"],
+        correct: [3], why: "90% is inside the ordered 88 to 92% range, so the current oxygen is right and more is not needed.", src: [7] } ] },
+  { id: "pharm", label: "Pharm: digoxin and warfarin", title: "Pharm, week 4", sub: "Cardiac meds and anticoagulants", quick: 0,
     lines: ["#Digoxin",
-      "Check the apical pulse for a full minute before giving. Hold if below 60 bpm in adults.",
+      "Check the apical pulse for a full minute before giving. Hold if below 60 bpm in adults, unless the order gives other parameters.",
       "Early signs of toxicity: nausea, vomiting, loss of appetite, yellow or green halos.",
       "Low potassium raises the risk of toxicity.",
       "Therapeutic level is 0.5 to 2.0 ng/mL.",
@@ -504,37 +667,37 @@ const LECTURES = [
       "The antidote is vitamin K.",
       "Keep leafy green vegetables steady from week to week."],
     cards: [
-      { kind: "Priority", stem: "Before giving digoxin, the nurse counts an adult client's apical pulse at 54 bpm. What should the nurse do first?",
-        options: ["Hold the dose and notify the provider", "Give the dose and recheck in an hour", "Give half the dose", "Recheck the radial pulse for 15 seconds"],
-        correct: [0], why: "A full minute apical pulse below 60 bpm in an adult means the dose is held and the provider is told.", src: [1] },
+      { kind: "Priority", stem: "Before giving digoxin, the nurse counts an adult client's apical pulse at 54 bpm for a full minute. The order lists no other hold parameters. What should the nurse do first?",
+        options: ["Give the dose and recheck the pulse in an hour", "Give half the dose", "Hold the dose and notify the provider", "Recheck the radial pulse for 15 seconds"],
+        correct: [2], why: "A full minute apical pulse below 60 bpm in an adult means the dose is held and the provider is told.", src: [1] },
       { kind: "Select all that apply", stem: "Which findings are early signs of digoxin toxicity? Select all that apply.",
-        options: ["Nausea", "Yellow or green halos around lights", "Loss of appetite", "High blood pressure", "Increased appetite"],
-        correct: [0, 1, 2], why: "Stomach upset, loss of appetite and visual halos come first. Blood pressure changes and a bigger appetite are not on the list.", src: [2] },
+        options: ["Nausea", "High blood pressure", "Yellow or green halos around lights", "Increased appetite", "Loss of appetite"],
+        correct: [0, 2, 4], why: "Stomach upset, loss of appetite and visual halos come first. Blood pressure changes and a bigger appetite are not on the list.", src: [2] },
       { kind: "Multiple choice", stem: "Which lab result puts a client taking digoxin at the highest risk of toxicity?",
-        options: ["Potassium 3.1 mEq/L", "Potassium 4.4 mEq/L", "Sodium 140 mEq/L", "INR 1.0"],
-        correct: [0], why: "Low potassium makes digoxin toxicity more likely. 3.1 is low; the others are normal.", src: [3] },
-      { kind: "Multiple choice", stem: "A client taking warfarin has an INR of 6.2 and is bleeding. Which medication should the nurse expect to give?",
-        options: ["Vitamin K", "Protamine sulfate", "Naloxone", "Digoxin immune fab"],
-        correct: [0], why: "Vitamin K reverses warfarin. Protamine reverses heparin.", src: [7] } ] },
-  { id: "fund", label: "Fundamentals: priority and infection control", title: "Fundamentals, week 9", sub: "Priority and infection control",
+        options: ["Sodium 140 mEq/L", "INR 1.0", "Potassium 4.4 mEq/L", "Potassium 3.1 mEq/L"],
+        correct: [3], why: "Low potassium makes digoxin toxicity more likely. 3.1 is low; the others are normal.", src: [3] },
+      { kind: "Multiple choice", stem: "A client taking warfarin has an INR of 6.2 and is bleeding. Based on these notes, which antidote should the nurse expect?",
+        options: ["Protamine sulfate", "Vitamin K", "Naloxone", "Digoxin immune fab"],
+        correct: [1], why: "The notes list vitamin K as the antidote for warfarin. Protamine reverses heparin. Serious bleeding may also need other treatment the provider orders.", src: [7] } ] },
+  { id: "fund", label: "Fundamentals: priority and infection control", title: "Fundamentals, week 9", sub: "Priority and infection control", quick: 0,
     lines: ["#Priority",
       "Use the ABCs (airway, breathing, circulation) to decide who to see first.",
       "Acute beats chronic. Unstable beats stable.",
       "#Infection control",
       "Contact precautions: gown and gloves (C. diff, MRSA).",
-      "For C. diff, wash hands with soap and water. Alcohol rub does not kill the spores.",
+      "For C. diff, follow your facility's hand hygiene policy. Many require soap and water, since alcohol rub does not kill the spores.",
       "Airborne: N95 respirator and a negative pressure room (TB, measles, chickenpox).",
       "Droplet precautions: surgical mask (influenza, pertussis)."],
     cards: [
       { kind: "Priority", stem: "Which client should the nurse see first?",
-        options: ["After surgery, new snoring respirations, saturation 85%", "COPD, saturation 90%", "Diabetes, glucose 180 mg/dL", "Asking for pain medicine, pain 6 of 10"],
-        correct: [0], why: "Snoring respirations after surgery are an airway problem, and the low saturation shows it is new and unstable. Airway comes first.", src: [1, 2] },
-      { kind: "Multiple choice", stem: "After caring for a client with C. diff, how should the nurse clean their hands?",
-        options: ["Wash with soap and water", "Use alcohol based hand rub", "Change gloves only", "Rinse with water only"],
-        correct: [0], why: "Alcohol rub does not kill C. diff spores, so soap and water is the right choice.", src: [5] },
+        options: ["COPD, baseline saturation 90%, resting comfortably", "Post op, new snoring respirations, saturation 85%", "Diabetes, glucose 180 mg/dL before lunch", "Asking for pain medicine, pain 6 of 10"],
+        correct: [1], why: "Snoring respirations after surgery are an airway problem, and the low saturation shows it is new and unstable. Airway comes first.", src: [1, 2] },
+      { kind: "Multiple choice", stem: "A client has C. diff. What should the nurse put on before entering the room?",
+        options: ["A gown and gloves", "An N95 respirator only", "A surgical mask only", "Gloves only if touching body fluids"],
+        correct: [0], why: "C. diff needs contact precautions: a gown and gloves. Masks are for droplet and airborne spread.", src: [4] },
       { kind: "Select all that apply", stem: "Which clients need airborne precautions? Select all that apply.",
-        options: ["A client with TB", "A client with measles", "A client with chickenpox", "A client with influenza", "A client with an MRSA wound"],
-        correct: [0, 1, 2], why: "TB, measles and chickenpox spread through the air. Influenza needs droplet precautions and MRSA needs contact precautions.", src: [6] } ] }
+        options: ["A client with influenza", "A client with measles", "A client with TB", "A client with an MRSA wound", "A client with chickenpox"],
+        correct: [1, 2, 4], why: "TB, measles and chickenpox spread through the air. Influenza needs droplet precautions and MRSA needs contact precautions.", src: [6] } ] }
 ];
 
 const $ = s => document.querySelector(s);
@@ -555,9 +718,9 @@ const HQ = [
   { kind: "priority", topic: "Med Surg", stem: "You just got report on four post op clients.",
     options: ["Mr. Diaz: day 1 after hip surgery, pain 6 of 10", "Ms. Okafor: new snoring respirations, SpO2 85%", "Mr. Chen: asking for his discharge teaching", "Mrs. Patel: IV antibiotic due in 30 minutes"], correct: 1 },
   { kind: "mcq", topic: "Pharm", stem: "An adult client's apical pulse is 54 before digoxin is due. What should the nurse do?",
-    options: ["Give the dose and recheck later", "Hold the dose and notify the provider", "Give half the dose", "Check the radial pulse instead"], correct: 1 },
-  { kind: "mcq", topic: "Fundamentals", stem: "After caring for a client with C. diff, how should the nurse clean their hands?",
-    options: ["Alcohol based hand rub", "Change gloves only", "Wash with soap and water", "Rinse with water only"], correct: 2 }
+    options: ["Hold the dose and notify the provider", "Give the dose and recheck the pulse later", "Give half the dose", "Check the radial pulse instead"], correct: 0 },
+  { kind: "mcq", topic: "Fundamentals", stem: "A client has active TB. Which room should the nurse request?",
+    options: ["A private room with the door open", "A semi private room near the nurses' station", "A negative pressure isolation room", "Any room, with a surgical mask on the client"], correct: 2 }
 ];
 const SVG = {
   mcq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9.5"/><path d="M8 9h8M8 12h8M8 15h5" stroke-linecap="round"/></svg>',
@@ -607,7 +770,7 @@ function setQuestion() {
     let lead, text;
     if (pri) {
       const [name, ...rest] = o.split(":");
-      lead = `<span class="bed"><span>${SVG.person}</span><small>BED ${i + 1}</small></span>`;
+      lead = `<span class="bed"><span>${SVG.person}</span><small>ROOM ${i + 1}</small></span>`;
       text = `<b>${esc(name)}</b><em>${esc(rest.join(":").trim())}</em>`;
     } else { lead = `<span class="lt">${"ABCD"[i]}</span>`; text = esc(o); }
     return `<button class="qo" data-i="${i}">${lead}<span class="tx">${text}</span>${SVG.yes}${SVG.no}</button>`;
@@ -633,7 +796,10 @@ function answer(i) {
     opts[i].classList.add("ok"); $("#hDot").className = "aq-dot ok";
     $("#hBar").innerHTML = `<div class="aq-fb">${SVG.yes.replace('class="mk y"', "")}${PRAISE[qi % PRAISE.length]}<span class="pt">Patient +4</span></div>`;
     const g = gen;
-    setTimeout(() => { if (g !== gen) return; show("win"); curApp && curApp.classList.add("free"); qi++; }, 1300);
+    setTimeout(() => {
+      if (g !== gen) return; show("win"); curApp && curApp.classList.add("free"); qi++;
+      if (!auto) { $("#heroHint").innerHTML = 'Unlocked. <a href="#beta" style="color:inherit">Join the free beta</a> for your own notes'; slEvent("hero_unlocked"); }
+    }, 1300);
     setTimeout(() => { if (g !== gen) return; show("home"); busy = false; }, 3700);
   } else {
     opts[i].classList.add("bad"); $("#hDot").className = "aq-dot no";
@@ -727,15 +893,25 @@ if (!reduce) setInterval(() => {
   if (vis.length) blink(vis[Math.floor(Math.random() * vis.length)], Math.random() < .3);
 }, 3500);
 
-let lec = LECTURES[0], idx = 0, picked = new Set(), results = [];
+// Demo phone. Quick unlock (default): one sample question, one right answer unlocks Instagram for
+// 15 minutes, then the beta invite. Practice mode: every sample question for the lecture.
+let lec = LECTURES[0], mode = "quick", idx = 0, picked = new Set(), results = [], dMisses = 0, timerId = 0, dgen = 0;
 const dv = $("#dv");
+const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="2.6" fill="none"/><rect x="4" y="11" width="16" height="11" rx="2" fill="currentColor"/></svg>';
 function renderLectures() {
   $("#lectures").innerHTML = LECTURES.map(l => `<button class="lec" aria-pressed="${l === lec}" data-id="${l.id}">${esc(l.label)}</button>`).join("");
 }
 $("#lectures").addEventListener("click", e => {
   const b = e.target.closest(".lec"); if (!b) return;
-  lec = LECTURES.find(l => l.id === b.dataset.id); renderLectures(); renderPaper(); intro();
+  lec = LECTURES.find(l => l.id === b.dataset.id); renderLectures(); renderPaper(); start();
+  slEvent("demo_lecture", { lecture: lec.id });
 });
+document.querySelectorAll(".mode").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll(".mode").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
+  start(); slEvent(m === "quick" ? "demo_quick_open" : "practice_open");
+}
 function renderPaper() {
   $("#paper").innerHTML = `<h3>${esc(lec.title)}</h3><div class="who">${esc(lec.sub)}</div>` +
     lec.lines.map((t, i) => t.startsWith("#") ? `<div class="ln h">${esc(t.slice(1))}</div>` : `<div class="ln"><mark data-i="${i}">${esc(t)}</mark></div>`).join("");
@@ -743,20 +919,84 @@ function renderPaper() {
 function highlight(src) {
   document.querySelectorAll("#paper mark").forEach(m => m.classList.toggle("on", src.includes(+m.dataset.i)));
 }
-function intro() {
-  idx = 0; results = []; highlight([]);
-  dv.innerHTML = `<div class="d-c"><img src="img/meh.svg" alt=""><h4>Instagram is locked</h4><p>Your notes from ${esc(lec.title)} are loaded. Make your questions to get in.</p><button class="sbtn" id="make">Make my questions</button></div>`;
+function start() {
+  dgen++; clearInterval(timerId); idx = 0; results = []; dMisses = 0; highlight([]);
+  if (mode === "quick") quick(); else practiceIntro();
+}
+function nextLecture() { lec = LECTURES[(LECTURES.indexOf(lec) + 1) % LECTURES.length]; renderLectures(); renderPaper(); start(); }
+const optsHtml = (c, multi) => c.options.map((o, i) => `<button class="opt ${multi ? "m" : ""}" data-i="${i}" aria-pressed="false"><b></b><span>${esc(o)}</span></button>`).join("");
+const whyHtml = (c, ok, title) => `<div class="why"><strong style="color:${ok ? "var(--mint)" : "var(--coral)"}">${title}</strong>${esc(c.why)}<div class="src"><b>From your notes:</b> “${esc(c.src.map(i => lec.lines[i]).join(" "))}”</div></div>`;
+const toBottom = () => dv.scrollTo({ top: dv.scrollHeight, behavior: reduce ? "auto" : "smooth" });
+
+function quick() {
+  const c = lec.cards[lec.quick];
+  dv.innerHTML = `<div class="lock-chip">${LOCK}<span>Instagram is locked. Answer 1 question to unlock 15 min.</span></div>
+    <div class="d-meta"><span class="qk">${esc(c.kind)} · ${esc(lec.title)}</span></div>
+    <div class="qs">${esc(c.stem)}</div>
+    <div id="opts">${optsHtml(c, false)}</div><div id="fb"></div>`;
+  dv.scrollTop = 0;
+  slEvent("demo_question_shown", { lecture: lec.id });
+  $("#opts").addEventListener("click", e => {
+    const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+    const i = +b.dataset.i;
+    if (c.correct.includes(i)) {
+      document.querySelectorAll("#opts .opt").forEach(x => { x.disabled = true; if (x !== b && !x.classList.contains("wrong")) x.style.opacity = .5; });
+      b.classList.add("right"); highlight(c.src);
+      $("#fb").innerHTML = whyHtml(c, true, "Correct.") + `<button class="sbtn" id="unl">Unlock Instagram for 15 min</button>`;
+      $("#unl").onclick = unlocked;
+      slEvent("demo_answered", { correct: true, tries: dMisses + 1, lecture: lec.id });
+    } else {
+      b.classList.add("wrong"); b.disabled = true; dMisses++;
+      $("#fb").innerHTML = `<div class="why"><strong style="color:var(--coral)">Not quite.</strong>Pick again to unlock. The answer is in the sample notes.</div>`;
+      slEvent("demo_answered", { correct: false, lecture: lec.id });
+    }
+    toBottom();
+  });
+}
+function unlocked() {
+  const g = dgen; let t = 900;
+  highlight([]);
+  dv.innerHTML = `<div class="d-c unl"><div class="ring"></div><img src="img/celebrate.svg" alt=""><h4 style="color:var(--mint)">Unlocked</h4><div class="timer" id="tm" aria-label="15 minutes left">15:00</div><p>Instagram is open. When the timer runs out, it locks again.</p></div>`;
+  requestAnimationFrame(() => dv.firstElementChild && dv.firstElementChild.classList.add("on"));
+  timerId = setInterval(() => { t--; const el = $("#tm"); if (el) el.textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; }, 1000);
+  setTimeout(() => { if (g === dgen) invite("quick"); }, reduce ? 1500 : 3400);
+  slEvent("demo_unlocked", { lecture: lec.id });
+}
+function invite(from) {
+  clearInterval(timerId); highlight([]);
+  const right = results.filter(Boolean).length;
+  dv.innerHTML = `<div class="d-c"><img src="img/thriving.svg" alt="">
+    ${from === "practice" ? `<p class="fine-dim">${right} of ${results.length} right on ${esc(lec.title)}</p>` : ""}
+    <h4>Imagine this with your own lectures</h4>
+    <p>In the app, every question is written from notes you add, and shows the line it came from.</p>
+    <a class="sbtn" href="#beta" id="ivBeta" style="text-decoration:none">Join the free beta</a>
+    <button class="sbtn ghost" id="ivNext">Try another lecture</button>
+    ${from === "quick" ? `<button class="lnk" id="ivPrac">Or practice the full sample quiz</button>` : ""}
+    <p class="fine-dim">Free iPhone beta · Full Pro while we test</p></div>`;
+  dv.scrollTop = 0;
+  slEvent("invite_shown", { from });
+  $("#ivBeta").onclick = () => { slEvent("invite_beta", { from }); setTimeout(() => $("#bEmail").focus({ preventScroll: true }), 800); };
+  $("#ivNext").onclick = () => { slEvent("invite_next", { from }); nextLecture(); };
+  if ($("#ivPrac")) $("#ivPrac").onclick = () => setMode("practice");
+}
+
+function practiceIntro() {
+  dv.innerHTML = `<div class="d-c"><img src="img/study.svg" alt=""><h4>Practice mode</h4>
+    <p>All ${lec.cards.length} sample questions from ${esc(lec.title)}. Nothing to unlock here, just practice.</p>
+    <button class="sbtn" id="make">Try questions from this lecture</button>
+    <p class="fine-dim">These samples were written ahead of time from the notes shown. In the app, questions are written from your own notes.</p></div>`;
   $("#make").onclick = async () => {
-    dv.innerHTML = `<div class="d-c"><div class="spin"></div><h4>Reading your notes</h4><p>Writing questions only from what's in them.</p></div>`;
-    await wait(reduce ? 200 : 1400); card();
+    const g = dgen; slEvent("practice_started", { lecture: lec.id });
+    dv.innerHTML = `<div class="d-c"><div class="spin"></div><h4>Preparing your sample quiz…</h4></div>`;
+    await wait(reduce ? 150 : 700); if (g === dgen) card();
   };
 }
 function card() {
   const c = lec.cards[idx], multi = c.correct.length > 1; picked = new Set();
   const dots = lec.cards.map((_, i) => `<i class="${i < results.length ? (results[i] ? "y" : "n") : ""}"></i>`).join("");
-  dv.innerHTML = `<div class="d-meta"><span class="qk">${esc(c.kind)}</span><span class="dots" aria-label="Question ${idx + 1} of ${lec.cards.length}">${dots}</span></div>
+  dv.innerHTML = `<div class="d-meta"><span class="qk">Practice · ${esc(c.kind)}</span><span class="dots" aria-label="Question ${idx + 1} of ${lec.cards.length}">${dots}</span></div>
     <div class="qs">${esc(c.stem)}</div>
-    <div id="opts">${c.options.map((o, i) => `<button class="opt ${multi ? "m" : ""}" data-i="${i}" aria-pressed="false"><b></b><span>${esc(o)}</span></button>`).join("")}</div>
+    <div id="opts">${optsHtml(c, multi)}</div>
     <button class="sbtn" id="check" disabled style="opacity:.45">Check answer</button>`;
   dv.scrollTop = 0;
   $("#opts").addEventListener("click", e => {
@@ -777,21 +1017,11 @@ function check() {
     if (c.correct.includes(i)) x.classList.add("right"); else if (picked.has(i)) x.classList.add("wrong");
   });
   const last = idx === lec.cards.length - 1;
-  const quote = c.src.map(i => lec.lines[i]).join(" ");
-  $("#check").outerHTML = `<div class="why"><strong style="color:${ok ? "var(--mint)" : "var(--coral)"}">${ok ? (idx === 0 ? "Correct. Instagram is open." : "Correct.") : "Not quite."}</strong>${esc(c.why)}<div class="src">From your notes: “${esc(quote)}”</div></div>
-    <button class="sbtn" id="next">${last ? "See how you did" : "Next question"}</button>`;
-  highlight(c.src);
-  $("#next").onclick = () => { if (last) done(); else { idx++; card(); } };
+  $("#check").outerHTML = whyHtml(c, ok, ok ? "Correct." : "Not quite.") + `<button class="sbtn" id="next">${last ? "See how you did" : "Next question"}</button>`;
+  highlight(c.src); toBottom();
+  $("#next").onclick = () => { if (last) { slEvent("practice_done", { right: results.filter(Boolean).length, of: results.length }); invite("practice"); } else { idx++; card(); } };
 }
-function done() {
-  const right = results.filter(Boolean).length, all = right === results.length;
-  highlight([]);
-  dv.innerHTML = `<div class="d-c"><img src="img/${all ? "celebrate" : "study"}.svg" alt=""><h4>${right} of ${results.length} right</h4>
-    <p>${all ? "Pip is thrilled. Instagram stays open for 15 minutes." : "The ones you missed come back sooner, until they stick."}</p>
-    <button class="sbtn" id="again">Try another lecture</button></div>`;
-  $("#again").onclick = () => { lec = LECTURES[(LECTURES.indexOf(lec) + 1) % LECTURES.length]; renderLectures(); renderPaper(); intro(); };
-}
-renderLectures(); renderPaper(); intro();
+renderLectures(); renderPaper(); start();
 }
 </script>
 </body>

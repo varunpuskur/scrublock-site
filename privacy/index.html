@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · ScrubLock</title>
+<meta name="description" content="What ScrubLock keeps on your phone, what it sends, who it goes to and how long it is kept.">
+<link rel="canonical" href="https://scrublock.app/privacy/">
+<meta name="theme-color" content="#050E18">
+<meta property="og:title" content="Privacy Policy · ScrubLock">
+<meta property="og:description" content="What ScrubLock keeps on your phone, what it sends, who it goes to and how long it is kept.">
+<meta property="og:image" content="https://scrublock.app/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/study.svg">
+<link rel="stylesheet" href="/css/page.css">
+</head>
+<body>
+<header><a class="brand" href="/"><img src="/img/study.svg" alt="">ScrubLock</a><a class="pill" href="/#beta">Join the free beta</a></header>
+<main>
+<!-- TODO before pushing: confirm the support address, add the legal name of whoever runs ScrubLock, and have someone qualified read this. This page was written from what the app and backend code do as of December 2026. -->
+<h1>Privacy Policy</h1>
+<p class="meta">Last updated December 16, 2026. Questions: <a href="mailto:support@scrublock.app">support@scrublock.app</a></p>
+<p>ScrubLock has no accounts, no ads and no tracking. Most of what it does stays on your phone. This page lists everything that leaves it, and what this website collects.</p>
+
+<div class="warn"><b>Never upload patient information.</b> Don't include names, initials, birthdays, room or bed numbers, medical record numbers, or anything else that could identify a real patient. ScrubLock is a study tool, not a place for patient records. The app flags lines that look like patient details so you can delete them before anything is sent.</div>
+
+<h2>What stays on your phone</h2>
+<ul>
+<li><b>The apps you block.</b> Apple's Screen Time gives ScrubLock a coded label for each app you pick. We can't see which apps they are, and the labels never leave your phone.</li>
+<li><b>Your decks, answers, streaks, Pip's health, exam date and settings.</b></li>
+<li><b>Your photos and files.</b> When you import notes, ScrubLock reads the text from photos, scans, PDFs, PowerPoint and Word files on your phone. The photo or file itself is never uploaded.</li>
+<li><b>Decks made on your phone.</b> On iPhones with Apple Intelligence, ScrubLock can write questions with Apple's on device AI. Nothing is sent when that happens.</li>
+<li><b>Anki and Quizlet imports</b> are turned into decks on your phone and never sent.</li>
+<li><b>Question reports.</b> When you report a bad question, the report stays on your phone.</li>
+</ul>
+
+<h2>What leaves your phone, and why</h2>
+<table class="tbl">
+<thead><tr><th>Data</th><th>Sent to</th><th>Why</th><th>How long it's kept</th></tr></thead>
+<tbody>
+<tr><td data-h="Data"><b>Text from notes you import</b>, the deck title, and page or slide numbers</td><td data-h="Sent to">Our server (hosted by Supabase), which passes it to Anthropic's Claude AI</td><td data-h="Why">To write your practice questions and show where each one came from</td><td data-h="How long"><b>We don't store it.</b> Our server never writes your notes or deck titles to its database or logs. Anthropic handles it under its commercial terms, which don't allow using it to train its AI (<a href="https://www.anthropic.com/legal">anthropic.com/legal</a>).</td></tr>
+<tr><td data-h="Data"><b>A random install ID</b></td><td data-h="Sent to">Our server and RevenueCat</td><td data-h="Why">To count your free decks and connect your subscription to this phone. Your phone makes it up; it isn't linked to your name, email or Apple ID. With it we keep whether you have Pro and how many decks this install has made.</td><td data-h="How long">While the app is in use. It stays after you delete your server data, only to keep Pro and your free deck count.</td></tr>
+<tr><td data-h="Data"><b>Usage records for each deck request</b>: time, number of characters, number of questions, AI usage counts</td><td data-h="Sent to">Our server</td><td data-h="Why">To enforce limits and understand our costs</td><td data-h="How long">60 days, then deleted automatically</td></tr>
+<tr><td data-h="Data"><b>A scrambled version of your IP address</b></td><td data-h="Sent to">Our server</td><td data-h="Why">To stop abuse of free decks. We can't turn it back into your IP address, and we never store the real one.</td><td data-h="How long">60 days, deleted with the usage records</td></tr>
+<tr><td data-h="Data"><b>Purchase and subscription status</b>, and a creator code or "where did you hear about us" answer if you give one</td><td data-h="Sent to">Apple and RevenueCat</td><td data-h="Why">To unlock Pro, restore purchases, and count sales per creator code. RevenueCat also gets basic technical details it needs to check purchases, such as app version and country.</td><td data-h="How long">See <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a></td></tr>
+</tbody>
+</table>
+<p>You decide whether to send notes. Before your first upload, ScrubLock shows a short checklist and asks you to agree, and you can review and edit the text before anything is sent. Nothing is sent if you never import notes.</p>
+
+<h2>This website</h2>
+<ul>
+<li><b>Beta signup.</b> If you join the beta, we store your email, the optional program and exam month you choose, which link you came from (for example <code>?ref=</code> in the address), and a scrambled version of your IP address to limit spam. The scrambled IP is cleared after 60 days. Your email is kept until the beta and launch emails are done or you ask us to remove it.</li>
+<li><b>No cookies, analytics or ad trackers</b> run on this site.</li>
+<li><b>Hosting and fonts.</b> The site is hosted by GitHub Pages and loads a font from Google Fonts. Like any web host, they receive your IP address when your browser asks for the page or font.</li>
+<li><b>The demo runs in your browser.</b> Sample questions on this site are not sent anywhere.</li>
+</ul>
+
+<h2>What we don't do</h2>
+<ul>
+<li>We don't sell your data or share it for advertising.</li>
+<li>We don't track you across other apps or websites.</li>
+<li>We don't use analytics or advertising tools in the app.</li>
+</ul>
+
+<h2>Services we use</h2>
+<ul>
+<li><b>Supabase</b> runs our server and database.</li>
+<li><b>Anthropic</b> writes the questions.</li>
+<li><b>RevenueCat</b> manages subscriptions.</li>
+<li><b>Apple</b> handles payments, Screen Time, notifications, on device AI and TestFlight.</li>
+<li><b>GitHub Pages</b> and <b>Google Fonts</b> serve this website.</li>
+</ul>
+
+<h2>Your choices</h2>
+<ul>
+<li><b>Delete everything on your phone:</b> delete the app.</li>
+<li><b>Delete what's on our server:</b> in the app, go to Me, then About, then <b>Delete my server data</b>. This deletes the usage records and scrambled IP addresses for your install right away. We keep only your install ID, whether you have Pro, and how many free decks you've made, so deleting can't reset the free limit.</li>
+<li><b>Can't use the app?</b> Email <a href="mailto:support@scrublock.app">support@scrublock.app</a> with your install ID (Me, then About, then Install ID; tap Copy) and we'll delete it within 30 days.</li>
+<li><b>Leave the beta list:</b> email <a href="mailto:support@scrublock.app">support@scrublock.app</a> from the address you signed up with.</li>
+<li>Depending on where you live (for example the EU, UK or California), you may also have the right to see or correct your data. Use the same address.</li>
+</ul>
+
+<h2>Children</h2>
+<p>ScrubLock is meant for nursing and health science students. It isn't aimed at children under 13, and we don't knowingly collect data from them.</p>
+
+<h2>Not medical advice</h2>
+<p>ScrubLock is a study tool. Questions written by AI can be wrong. Don't use ScrubLock for patient care or clinical decisions.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we'll update the date above. If a change is important, we'll also mention it in the app.</p>
+</main>
+<footer><span>© 2026 ScrubLock</span><div><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a></div></footer>
+</body>
+</html>
