@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the ScrubLock beta</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050E18">
+<link rel="icon" href="/img/study.svg">
+<link rel="stylesheet" href="/css/page.css">
+<style>
+.get{max-width:420px;margin:0 auto;text-align:center}
+.get>img{width:120px;margin:0 auto 14px;display:block}
+.get .big{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:#3EE6B0;color:#04241A;font-weight:700;text-decoration:none;margin:8px 0 22px}
+.get .big.line{background:none;color:#EAF2F7;border:1.5px solid #1C3349}
+.get h2{margin:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><img src="/img/study.svg" alt="">ScrubLock</a></header>
+<main class="get">
+<img src="/img/thriving.svg" alt="">
+<div id="open" hidden>
+<h1>Get ScrubLock</h1>
+<p>On your iPhone, two taps and you're in.</p>
+<h2>1. Get TestFlight</h2>
+<p>Apple's free app for trying beta apps. Skip this if you have it.</p>
+<a class="big line" href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight</a>
+<h2>2. Join the beta</h2>
+<p>Come back here after TestFlight installs, then tap this.</p>
+<a class="big" id="joinLink" href="/#beta">Join the ScrubLock beta</a>
+</div>
+<div id="closed">
+<h1>The beta isn't open yet</h1>
+<p>Leave your email and you'll hear from us when it is.</p>
+<a class="big" href="/#beta">Join the list</a>
+</div>
+</main>
+<script src="/beta-link.js"></script>
+<script>
+if (window.SL_TESTFLIGHT) {
+  document.getElementById("joinLink").href = window.SL_TESTFLIGHT;
+  document.getElementById("open").hidden = false;
+  document.getElementById("closed").hidden = true;
+}
+</script>
+</body>
+</html>

@@ -311,17 +311,26 @@ h1.vb{font-size:min(100px,10.2cqi)}
 .beta .fine{font-size:13px;color:var(--dim);margin-top:14px;line-height:1.5}
 .beta .msg{margin-top:14px;font-size:15px;font-weight:600;min-height:1.5em}
 .beta .msg.err{color:var(--coral)}
-.beta.done form{display:none}
+.beta.done #betaForm{display:none}
 .beta .thanks{display:none;text-align:center;padding:8px 0}
 .beta.done .thanks{display:block}
 .final .beta .thanks img{width:110px;margin:0 auto 10px;animation:none}
 .beta .thanks h3{color:var(--mint)}
 .beta .tf{font-size:14px;color:var(--dim);margin-top:12px;line-height:1.5}
 .beta .tf b{color:var(--ink);font-weight:600}
+.beta .get{text-align:left;margin:6px 0 0}
+.beta [hidden]{display:none!important}
+.beta .get h4{font-size:16px;font-weight:700;margin-top:16px}
+.beta .get p{color:var(--dim);font-size:14px;line-height:1.5}
+.beta .get .pill{width:100%;justify-content:center;min-height:48px;margin-top:10px}
+.beta .qr{display:flex;gap:18px;align-items:center;text-align:left;margin-top:12px}
+.final .beta .qr img{width:132px;margin:0;border-radius:14px;flex:none;animation:none}
+.beta .qr h4{font-size:16px;font-weight:700;margin-bottom:4px}
+.beta .qr p{color:var(--dim);font-size:14px;line-height:1.5}
 .beta .more{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);text-align:left}
 .beta .more h4{font-size:16px;font-weight:700}
 .beta .more p.sub{margin-bottom:4px}
-.beta .more button{width:100%;justify-content:center;margin-top:16px;cursor:pointer;font-size:15px}
+.beta .more button{width:100%;border:1.5px solid var(--line);justify-content:center;margin-top:16px;cursor:pointer;font-size:15px}
 .beta .more.saved form{display:none}
 .beta .more .ok{display:none;color:var(--mint);font-weight:600}
 .beta .more.saved .ok{display:block}
@@ -535,17 +544,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div class="hp" aria-hidden="true"><label for="bSite">Leave this empty</label><input id="bSite" name="website" tabindex="-1" autocomplete="off"></div>
         <button class="pill mint" type="submit" id="bGo">Join the free beta</button>
         <p class="msg" id="bMsg" role="status" aria-live="polite"></p>
-        <p class="tf"><b>How you'll get it:</b> through TestFlight, Apple's free app for trying beta apps. We'll email you an invite link when your spot opens.</p>
+        <p class="tf" id="bHow"><b>How you'll get it:</b> through TestFlight, Apple's free app for trying beta apps. We'll email you an invite link when your spot opens.</p>
         <p class="fine">Needs an iPhone. We only use your email for the beta and launch news, never share it, and you can ask us to remove it any time. <a href="privacy/" style="color:inherit">Privacy</a></p>
       </form>
       <div class="thanks" id="bThanks" tabindex="-1">
         <img src="img/thriving.svg" alt="">
-        <h3>You're on the list!</h3>
-        <p class="sub">Watch for an email from Apple's TestFlight with your invite. Pip is saving you a seat.</p>
+        <h3 id="bTitle">You're on the list!</h3>
+        <p class="sub" id="bSub">We'll email you an invite link when your spot opens. Pip is saving you a seat.</p>
+        <!-- Shown only when beta-link.js has the public TestFlight link. -->
+        <div class="get" id="bGet" hidden>
+          <h4>1. Get TestFlight</h4>
+          <p>Apple's free app for trying beta apps. Skip this if you have it.</p>
+          <a class="pill line" href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener" data-ev="get_testflight">Get TestFlight</a>
+          <h4>2. Join the beta</h4>
+          <p>Come back here after TestFlight installs, then tap this.</p>
+          <a class="pill mint" id="bJoin" href="join/" data-ev="open_testflight_invite">Join the ScrubLock beta</a>
+        </div>
+        <div class="qr" id="bQr" hidden>
+          <img src="img/join-qr.svg" alt="QR code for scrublock.app/join">
+          <div><h4>Scan with your iPhone camera</h4><p>Or open <b>scrublock.app/join</b> on your iPhone. ScrubLock needs an iPhone.</p></div>
+        </div>
         <div class="more" id="bMore">
           <form id="moreForm" novalidate>
             <h4>Two quick questions <span class="opt-note">(optional)</span></h4>
-            <p class="sub">They help us send invites before your exams and tune the sample questions.</p>
+            <p class="sub">They help us make better questions for students like you.</p>
             <div class="row2">
               <div>
                 <label for="bProgram">Program</label>
@@ -572,6 +594,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <footer><div class="wrap"><span>© 2026 ScrubLock</span><div class="flinks"><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="support/">Support</a></div><span>Sample questions are for practice only. Always check them against your course materials. ScrubLock is a study tool, not clinical guidance.</span></div></footer>
 
+<script src="beta-link.js"></script>
 <script>
 // Funnel hooks. No analytics tool is loaded. To add one later, set window.slTrack to a function
 // (name, props) that forwards events. Never put emails or other personal details in props.
@@ -583,6 +606,15 @@ const BETA_URL = "https://rgzfnopbfcyiofeehzaj.supabase.co/functions/v1/beta-sig
 const form = document.getElementById("betaForm"), msg = document.getElementById("bMsg"), go = document.getElementById("bGo");
 const ref = (new URLSearchParams(location.search).get("ref") || "").slice(0, 60);
 let savedEmail = "";
+// Beta open: the thanks step hands over the app. iPhones get the two buttons, everything else a QR code.
+if (window.SL_TESTFLIGHT) {
+  const $ = id => document.getElementById(id), phone = /iPhone|iPod/.test(navigator.userAgent);
+  $("bTitle").textContent = "You're in!";
+  $("bSub").textContent = phone ? "Two taps and ScrubLock is on your phone." : "One more step, on your iPhone.";
+  $("bHow").innerHTML = "<b>How you'll get it:</b> right after you sign up, through TestFlight, Apple's free app for trying beta apps.";
+  $("bJoin").href = window.SL_TESTFLIGHT;
+  $(phone ? "bGet" : "bQr").hidden = false;
+}
 const post = body => fetch(BETA_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 form.addEventListener("submit", async e => {
   e.preventDefault();
