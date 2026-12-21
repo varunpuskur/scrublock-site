@@ -14,6 +14,9 @@
 .get .big{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:#3EE6B0;color:#04241A;font-weight:700;text-decoration:none;margin:8px 0 22px}
 .get .big.line{background:none;color:#EAF2F7;border:1.5px solid #1C3349}
 .get h2{margin:0}
+.get .inapp{padding:10px 14px;border-radius:14px;border:1px solid #1C3349;background:#102336;color:#EAF2F7;margin:14px 0 18px}
+.get .qr img{display:block;margin:18px auto 8px;border-radius:16px}
+.get .qr{margin-bottom:22px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -23,7 +26,13 @@
 <img src="/img/thriving.svg" alt="">
 <div id="open" hidden>
 <h1>Get ScrubLock</h1>
-<p>On your iPhone, two taps and you're in.</p>
+<p>Two quick steps. Get TestFlight, then come back and join.</p>
+<div class="qr" id="qr" hidden>
+<img src="/img/join-qr.svg" alt="QR code for scrublock.app/join" width="180" height="180">
+<p>Scan with your iPhone camera. ScrubLock needs an iPhone.</p>
+</div>
+<p class="inapp" id="inApp" hidden>Button not working? Open <b>scrublock.app/join</b> in Safari.</p>
+<a class="big line" id="safari" href="x-safari-https://scrublock.app/join/" hidden>Open in Safari</a>
 <h2>1. Get TestFlight</h2>
 <p>Apple's free app for trying beta apps. Skip this if you have it.</p>
 <a class="big line" href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight</a>
@@ -43,6 +52,11 @@ if (window.SL_TESTFLIGHT) {
   document.getElementById("joinLink").href = window.SL_TESTFLIGHT;
   document.getElementById("open").hidden = false;
   document.getElementById("closed").hidden = true;
+  const ua = navigator.userAgent, ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  document.getElementById("qr").hidden = /iPhone|iPad|iPod|Android/.test(ua) || ipad;
+  document.getElementById("inApp").hidden = !window.SL_IN_APP;
+  // Hidden until it is proven on a real iPhone. To test: open /join/?safari=test inside each app.
+  document.getElementById("safari").hidden = new URLSearchParams(location.search).get("safari") !== "test";
 }
 </script>
 </body>
